@@ -80,7 +80,7 @@ p { text-wrap: pretty; }
 .t-steps { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .t-fig { aspect-ratio: 8 / 5; background: var(--ink-2); display: grid; place-items: center; margin-bottom: 28px; }
 .t-steps h3 { font-size: 20px; }
-.t-steps p { margin-top: 8px; color: var(--mute); max-width: 34ch; }
+.t-steps p { margin-top: 8px; color: var(--mute); max-width: 46ch; }
 .t-draw { width: 82%; height: auto; overflow: visible; }
 .t-draw path { fill: none; stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 1400ms var(--ease); }
 .t-draw .dot, .t-draw .node { fill: var(--mint); }
@@ -160,7 +160,7 @@ p { text-wrap: pretty; }
 .t-end h2 { max-width: 16ch; }
 .t-end .m { color: var(--mint); }
 .t-end p { margin-top: 18px; color: var(--mute); font-size: 18px; }
-.t-end .t-ctas { justify-content: center; }
+.t-end .t-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 
 /* footer */
 .t-foot { padding: 96px 0 40px; }
@@ -228,55 +228,128 @@ p { text-wrap: pretty; }
 .t-merge path:not(.win) { stroke: var(--faint); }
 .t-stats span, .t-terms span, .t-steps p, .t-stack p { text-wrap: balance; }
 
-/* ---------- bento ---------- */
-.t-bento { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; gap: 12px; }
-.t-cell { display: flex; flex-direction: column; background: var(--ink-2); padding: 24px; min-width: 0; }
-.t-cell.c-models { grid-column: span 2; grid-row: span 2; }
-.t-cell.wide { grid-column: span 2; }
-.t-vis { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-.t-cell-copy h3 { font-size: 17px; line-height: 1.3; }
-.t-cell-copy p { margin-top: 6px; font-size: 15px; color: var(--mute); text-wrap: pretty; max-width: 40ch; }
-.c-models .t-cell-copy h3 { font-size: 22px; }
-.c-models .t-cell-copy p { font-size: 16px; }
-.c-models .t-vis { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: var(--grid) var(--grid); margin: -24px -24px 24px; padding: 32px; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.t-wins { display: flex; flex-direction: column; gap: 14px; }
-.t-wins li { display: grid; grid-template-columns: 112px 1fr 44px; gap: 16px; align-items: center; font-size: 14px; color: var(--mute); }
-.t-wins i { height: 10px; background: var(--line); position: relative; }
-.t-wins i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--w) / 41 * 100%); background: var(--faint); transform-origin: left; transform: scaleX(0); transition: transform 1000ms var(--ease) 200ms; }
-.t-wins .top i::after { background: var(--mint); }
-.t-wins .top span, .t-wins .top b { color: var(--paper); }
-.t-wins b { font-weight: 500; text-align: right; }
-.in .t-wins i::after, .x .t-wins i::after { transform: none; }
-.t-vis-cap { margin-top: 18px; font-size: 13px; color: var(--dim); }
-.t-boxes { display: grid; grid-template-columns: repeat(3, 44px); gap: 8px; }
-.t-boxes i { height: 44px; background: var(--ink-3); position: relative; }
-.t-boxes i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 8px; margin: -2px 0 0 -5px; background: var(--faint); }
-.t-boxes i::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -8px 0 0 -5px; box-shadow: inset 0 0 0 1.5px var(--faint); border-radius: 3px 3px 0 0; }
-.t-boxes i.on { background: var(--deep); } .t-boxes i.on::after { background: var(--mint); } .t-boxes i.on::before { box-shadow: inset 0 0 0 1.5px var(--mint); }
-.t-tree { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--mute); }
-.t-tree li { display: flex; align-items: center; gap: 10px; }
-.t-tree li.in { padding-left: 20px; }
-.t-tree li.ok::before { content: ""; width: 8px; height: 8px; background: var(--mint); }
-.t-tree li.no { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--faint); }
-.t-tree li.in.no::before { content: ""; width: 8px; height: 8px; box-shadow: inset 0 0 0 1.5px var(--dim); }
-.t-cap b { display: block; font-size: 40px; font-weight: 500; line-height: 1; }
-.t-cap span { display: block; margin-top: 8px; font-size: 14px; color: var(--mute); }
-.t-cap div { margin-top: 18px; height: 8px; background: var(--line); }
-.t-cap div i { display: block; height: 100%; background: var(--mint); }
-.t-replay span { display: block; margin-top: 16px; font-size: 14px; color: var(--mute); }
-.t-rp-line { position: relative; display: flex; justify-content: space-between; align-items: center; height: 14px; }
-.t-rp-line u { position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line-2); z-index: 0; text-decoration: none; }
-.t-rp-line i { position: relative; z-index: 1; width: 10px; height: 10px; background: var(--faint); }
-.t-rp-line i.on { width: 14px; height: 14px; background: var(--mint); }
-.t-rp-line i:nth-child(-n+2) { background: var(--green-2); }
-.t-note { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--ink-3); max-width: 440px; }
-.t-note svg { width: 22px; height: 22px; fill: var(--paper); flex: none; margin-top: 2px; }
-.t-note b { font-size: 15px; font-weight: 500; } .t-note b span { color: var(--mint); font-weight: 400; }
-.t-note p { margin-top: 4px; font-size: 14px; color: var(--mute); }
-.t-where { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.t-where span { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; background: var(--ink-3); font-size: 15px; color: var(--mute); }
-.t-where span.on { background: var(--deep); color: var(--mint); }
-.t-where em { flex-basis: 100%; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--dim); }
+/* ---------- bento: every card runs a working fragment of the product, copy pinned to the bottom ---------- */
+.t-bento { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 410px; gap: 12px; }
+.t-cell { display: flex; flex-direction: column; background: var(--ink-2); min-width: 0; overflow: hidden; }
+.t-cell.c-models, .t-cell.wide { grid-column: span 2; }
+.t-vis { flex: 1; min-height: 0; position: relative; padding: 28px 32px 0; font-size: 13px; color: var(--dim); }
+.t-cell-copy { padding: 22px 32px 30px; min-height: 117px; }
+.t-cell-copy h3 { font-size: 18px; font-weight: 500; line-height: 1.3; }
+.t-cell-copy p { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--mute); text-wrap: pretty; max-width: 38ch; }
+.t-lk { position: relative; display: inline-block; width: 9px; height: 11px; flex: none; }
+.t-lk::before { content: ""; position: absolute; left: 1.5px; top: 0; width: 6px; height: 6px; box-shadow: inset 0 0 0 1.5px currentColor; border-radius: 3px 3px 0 0; }
+.t-lk::after { content: ""; position: absolute; left: 0; bottom: 0; width: 9px; height: 6px; background: currentColor; }
+
+/* models: 30 days of merges per model, and where new work is routed */
+.t-heat-h, .t-ps-key, .t-feed-h { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--dim); }
+.t-heat-h { justify-content: space-between; margin-bottom: 14px; }
+.t-heat-rows { display: flex; flex-direction: column; gap: 4px; }
+.t-heat-r { display: grid; grid-template-columns: 96px 1fr 40px; gap: 14px; align-items: center; font-size: 13px; color: var(--mute); }
+.t-heat-r.top { color: var(--paper); }
+.t-heat-r b { font-weight: 400; text-align: right; }
+.t-heat-c { display: flex; gap: 3px; overflow: hidden; }
+.t-heat-c i { flex: 1 1 0; min-width: 0; max-width: 14px; height: 14px; background: var(--ink-3); transition: background-color 500ms ease; opacity: 0; }
+.t-heat-c i.on { opacity: 1; transition: background-color 500ms ease, opacity 300ms ease; }
+.t-heat-c i.l1 { background: var(--line-2); } .t-heat-c i.l2 { background: var(--faint); } .t-heat-c i.l3 { background: var(--dim); }
+.top .t-heat-c i.l1 { background: var(--green); } .top .t-heat-c i.l2 { background: var(--green-2); } .top .t-heat-c i.l3 { background: var(--mint); }
+.t-route { margin-top: 22px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+.t-route span { grid-column: 2; font-size: 12.5px; color: var(--dim); } .t-route span b { color: var(--paper); font-weight: 400; }
+.t-route-bar { grid-column: 2; display: flex; gap: 2px; height: 6px; }
+.t-route-bar i { height: 100%; background: var(--faint); transition: flex-grow 900ms var(--ease); }
+.t-route-bar i:first-child { background: var(--mint); } .t-route-bar i:nth-child(even) { background: var(--line-2); }
+
+/* sandboxes: a live process table */
+.t-ps-key { color: var(--mute); margin-bottom: 14px; } .t-ps-key .t-lk { color: var(--mint); }
+.t-ps-r { display: grid; grid-template-columns: 58px 1fr 36px 52px; gap: 10px; align-items: center; height: 25px; font-size: 12.5px; color: var(--mute); }
+.t-ps-r + .t-ps-r { box-shadow: 0 -1px 0 var(--line); }
+.t-ps-h { color: var(--dim); height: 22px; }
+.t-ps-r .id { color: var(--dim); }
+.t-ps-r .cpu { display: flex; align-items: flex-end; gap: 1px; height: 12px; }
+.t-ps-r .cpu i { width: 3px; background: var(--faint); transition: height 200ms ease; }
+.t-ps-r .st { display: flex; align-items: center; gap: 6px; }
+.t-ps-r .st::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--dim); }
+.t-ps-r.run .st::before { animation: t-blink 900ms steps(2) infinite; }
+.t-ps-r.ok { color: var(--paper); } .t-ps-r.ok .st { color: var(--mint); } .t-ps-r.ok .st::before { background: var(--mint); } .t-ps-r.ok .cpu i { background: var(--green-2); }
+.t-ps-r.no .st { color: var(--dim); } .t-ps-r.no .st::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
+.t-ps-r.no .cpu i, .t-ps-r.ok .cpu i { height: 2px !important; }
+@keyframes t-blink { 50% { background: transparent; } }
+
+/* scope guard: the issue's scope bracketed in the tree, diffstats as squares */
+.t-tree { position: relative; display: flex; flex-direction: column; font-size: 13px; }
+.t-tree .row { display: flex; align-items: center; gap: 8px; height: 24px; color: var(--dim); transition: color 300ms ease; }
+.t-tree .dir { color: var(--mute); }
+.t-tree .f { padding-left: 18px; position: relative; }
+.t-tree .f::before { content: ""; position: absolute; left: 4px; top: -6px; bottom: 50%; width: 8px; box-shadow: inset 1px -1px 0 var(--line-2); }
+.t-tree .ds { margin-left: auto; display: flex; gap: 2px; }
+.t-tree .ds i { width: 7px; height: 7px; background: var(--line-2); transition: background-color 300ms ease; }
+.t-tree .n { width: 54px; text-align: right; font-size: 12px; color: var(--dim); opacity: 0; transition: opacity 300ms ease; }
+.t-tree .row.ok { color: var(--paper); } .t-tree .row.ok .n { opacity: 1; color: var(--mint); } .t-tree .row.ok .ds i.a { background: var(--mint); } .t-tree .row.ok .ds i.d { background: var(--faint); }
+.t-tree .row s { text-decoration: none; background: linear-gradient(var(--mute), var(--mute)) left 55% / 0% 1px no-repeat; transition: background-size 400ms var(--ease); }
+.t-tree .row.blk { color: var(--mute); } .t-tree .row.blk s { background-size: 100% 1px; } .t-tree .row.blk .n { opacity: 1; color: var(--paper); }
+.t-tree .row.blk.hit { animation: t-nudge 360ms var(--ease); }
+.t-tree .scope { position: absolute; right: -14px; width: 1px; background: var(--green-2); transition: opacity 300ms ease; }
+.t-tree .scope::before, .t-tree .scope::after { content: ""; position: absolute; right: 0; width: 6px; height: 1px; background: var(--green-2); } .t-tree .scope::before { top: 0; } .t-tree .scope::after { bottom: 0; }
+.t-tree .note { margin-top: 10px; font-size: 12.5px; color: var(--dim); opacity: 0; transform: translateY(3px); transition: opacity 300ms ease, transform 400ms var(--ease); }
+.t-tree .note.on { opacity: 1; transform: none; } .t-tree .note b { color: var(--paper); font-weight: 400; }
+@keyframes t-nudge { 0%, 100% { transform: none; } 30% { transform: translateX(4px); } 60% { transform: translateX(-3px); } }
+
+/* spend: running total against the cap, daily spend, and where the week is heading */
+.t-spend-n { display: flex; align-items: baseline; gap: 10px; }
+.t-spend-n b { font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: var(--paper); }
+.t-spend-n span { font-size: 13px; }
+.t-chart { display: block; width: 100%; max-width: 300px; height: auto; margin-top: 16px; overflow: visible; font-family: inherit; }
+.t-chart text { font-size: 10.5px; fill: var(--dim); }
+.t-chart .cap { stroke: var(--faint); stroke-dasharray: 3 3; }
+.t-chart .grid { stroke: var(--line); }
+.t-chart .bar { fill: var(--green); transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 400ms var(--ease); }
+.t-chart .bar.on { transform: none; }
+.t-chart .line { fill: none; stroke: var(--mint); stroke-width: 2; stroke-linejoin: bevel; transition: stroke-dashoffset 1400ms var(--ease); }
+.t-chart .dot { fill: var(--mint); opacity: 0; transition: opacity 200ms ease; } .t-chart .dot.on { opacity: 1; }
+.t-chart .proj { fill: none; stroke: var(--mint); stroke-dasharray: 2 4; opacity: 0; transition: opacity 400ms ease; } .t-chart .proj.on, .t-chart .projt.on { opacity: 1; }
+.t-chart .projt { fill: var(--mute); opacity: 0; transition: opacity 400ms ease; }
+
+/* replay: a scrubber over the attempt's activity */
+.t-rp-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 12px; } .t-rp-top b { color: var(--mute); font-weight: 400; }
+.t-rp-strip { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 46px; }
+.t-rp-strip i { flex: 1 1 0; min-width: 0; background: var(--line-2); transition: background-color 200ms ease; }
+.t-rp-strip i.past { background: var(--green-2); } .t-rp-strip i.cur { background: var(--mint); }
+.t-rp-head { position: absolute; top: -6px; bottom: -4px; left: 0; width: 1px; background: var(--paper); }
+.t-rp-head::before { content: ""; position: absolute; top: 0; left: -3px; width: 7px; height: 7px; background: var(--paper); }
+.t-rp-ticks { position: relative; height: 18px; margin-top: 8px; font-size: 11.5px; }
+.t-rp-ticks span { position: absolute; top: 0; padding-left: 6px; box-shadow: inset 1px 0 0 var(--line-2); line-height: 14px; transition: color 200ms ease; } .t-rp-ticks span.on { color: var(--paper); box-shadow: inset 1px 0 0 var(--mint); }
+.t-rp-now { margin-top: 14px; font-size: 13.5px; color: var(--paper); } .t-rp-now span { color: var(--dim); }
+.t-rp-log { margin-top: 6px; font-size: 12.5px; }
+
+/* cloud: where it runs, region by region */
+.t-tog { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--ink-3); font-size: 13px; }
+.t-tog span { position: relative; z-index: 1; padding: 8px 14px; color: var(--dim); text-align: center; transition: color 300ms ease; }
+.t-tog u { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--deep); box-shadow: inset 0 -2px 0 var(--mint); transition: transform 500ms var(--ease); }
+.t-cloud.you .t-tog u { transform: translateX(100%); }
+.t-cloud:not(.you) .t-tog span:first-child, .t-cloud.you .t-tog span:last-child { color: var(--mint); }
+.t-racks { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.t-rack > span { display: block; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; transition: color 300ms ease; }
+.t-rack > div { display: flex; flex-direction: column; gap: 4px; padding: 7px; background: var(--ink-3); }
+.t-rack p { display: flex; align-items: center; gap: 3px; }
+.t-rack p i { width: 5px; height: 4px; background: var(--faint); }
+.t-rack p i.on { background: var(--mint); }
+.t-rack p u { margin-left: auto; width: 26px; height: 3px; background: var(--line-2); position: relative; }
+.t-rack p u b { position: absolute; inset: 0 auto 0 0; background: var(--green-2); transition: width 400ms ease; }
+.t-cloud em { display: flex; justify-content: space-between; margin-top: 12px; font-style: normal; font-size: 12.5px; } .t-cloud em b { color: var(--paper); font-weight: 400; }
+
+/* feed: results land in the channel, newest on top */
+.t-feed { max-width: 640px; }
+.t-feed-h { margin-bottom: 12px; } .t-feed-h svg { width: 14px; height: 14px; fill: var(--mute); } .t-feed-h b { color: var(--paper); font-weight: 500; } .t-feed-h span { margin-left: auto; }
+.t-feed-l { display: flex; flex-direction: column; gap: 6px; }
+.t-msg { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 12px 14px; background: var(--ink-3); transition: transform 500ms var(--ease), opacity 400ms ease; }
+.t-msg .av { width: 30px; height: 30px; display: grid; place-items: center; background: var(--deep); }
+.t-msg .av svg { width: 14px; height: 14px; color: var(--mint); }
+.t-msg .hd { display: flex; align-items: baseline; gap: 8px; font-size: 13px; } .t-msg .hd b { color: var(--paper); font-weight: 500; } .t-msg .hd time { font-size: 12px; color: var(--dim); }
+.t-msg p { margin-top: 2px; font-size: 13.5px; color: var(--mute); } .t-msg p a { color: var(--mint); }
+.t-msg .ft { margin-top: 8px; display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--dim); }
+.t-msg .ck { display: flex; gap: 2px; } .t-msg .ck i { width: 7px; height: 7px; background: var(--mint); }
+.t-msg .ft .go { margin-left: auto; color: var(--mute); }
+.t-msg.enter { opacity: 0; transform: translateY(-10px); }
+.t-msg.old .av { background: var(--ink-2); } .t-msg.old .av svg { color: var(--green-2); } .t-msg.old p a { color: var(--green-2); } .t-msg.old .ck i { background: var(--green-2); }
 
 /* ---------- testimonials ---------- */
 .t-voices { margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -302,16 +375,15 @@ p { text-wrap: pretty; }
 
 @media (max-width: 1080px) {
   .t-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
-  .t-cell { min-height: 280px; }
-  .t-cell.c-models, .t-cell.wide { grid-column: span 2; grid-row: auto; }
+  .t-cell { min-height: 340px; }
+  .t-cell.c-models, .t-cell.wide { grid-column: span 2; }
   .t-voices { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) { .t-faq { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 640px) {
   .t-bento { grid-template-columns: 1fr; margin-top: 48px; }
   .t-cell.c-models, .t-cell.wide { grid-column: auto; }
-  .t-cell { padding: 20px; min-height: 260px; }
-  .c-models .t-vis { margin: -20px -20px 20px; padding: 24px 20px; }
+  .t-cell { min-height: 320px; } .t-vis { padding: 24px 24px 0; } .t-cell-copy { padding: 20px 24px 24px; }
   .t-wins li { grid-template-columns: 92px 1fr 40px; gap: 12px; }
   .t-voices { grid-template-columns: 1fr; margin-top: 56px; }
   .t-q summary { padding: 18px 16px; font-size: 16px; }
@@ -341,7 +413,8 @@ p { text-wrap: pretty; }
 .t-cmd { margin-top: 22px; display: flex; align-items: stretch; background: var(--ink-3); }
 .t-cmd-l { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-width: 0; font-size: 14.5px; color: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-cmd-l svg { width: 14px; height: 14px; color: var(--mute); flex: none; }
-.t-cmd .t-btn { height: 46px; padding: 0 16px; font-size: 14px; }
+.t-cmd .t-btn { height: 46px; padding: 0 18px; gap: 8px; font-size: 14.5px; }
+.t-cmd .t-btn svg { width: 14px; height: 14px; }
 .t-hero-side small { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); }
 
 .t-lanes { position: relative; margin-top: 56px; padding: 44px 0 18px; }
@@ -367,8 +440,8 @@ p { text-wrap: pretty; }
 .t-lane.lose { opacity: 0.32; }
 .t-lane.win .t-lane-n { color: var(--mint); }
 .t-lane.win .t-pill { box-shadow: inset 0 0 0 1px var(--green-2); }
-.t-merge { position: absolute; right: 16px; top: 50%; z-index: 2; transform: translateY(-50%) scale(0.96); opacity: 0; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: var(--mint); color: #08130D; font-size: 13.5px; font-weight: 500; transition: opacity 300ms ease, transform 400ms var(--ease); }
-.t-lane.win .t-merge { opacity: 1; transform: translateY(-50%); }
+.t-lmerge { position: absolute; right: 16px; top: 50%; z-index: 2; transform: translateY(-50%) scale(0.96); opacity: 0; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: var(--mint); color: #08130D; font-size: 13.5px; font-weight: 500; transition: opacity 300ms ease, transform 400ms var(--ease); }
+.t-lane.win .t-lmerge { opacity: 1; transform: translateY(-50%); }
 .t-pop { position: absolute; z-index: 3; left: 0; top: 0; min-width: 220px; padding: 12px 14px; background: var(--ink-3); box-shadow: 0 16px 36px -14px #000; font-size: 13.5px; opacity: 0; transform: translateY(6px); transition: opacity 220ms ease, transform 300ms var(--ease); pointer-events: none; }
 .t-pop.on { opacity: 1; transform: none; }
 .t-pop b { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--paper); }
@@ -380,19 +453,25 @@ p { text-wrap: pretty; }
   .t-hero-top { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 640px) {
+  .t-heat-r { grid-template-columns: 84px minmax(0, 1fr) 34px; gap: 10px; } .t-route { grid-template-columns: 1fr; gap: 10px; } .t-route-bar, .t-route span { grid-column: 1; }
+  .t-msg .ft .cks-l, .t-msg .ft .go { display: none; } .t-route span { text-wrap: balance; }
   .t-hero { padding-top: 44px; }
   .t-h1 .ln { gap: 10px; }
   .t-h1 .rail.short { display: none; }
   .t-lane { grid-template-columns: 112px 1fr; height: 40px; }
   .t-lane-n { padding: 0 10px; font-size: 13px; } .t-lane-n em { display: none; }
   .t-pill { height: 26px; font-size: 12px; }
-  .t-merge { right: 8px; font-size: 12.5px; }
+  .t-lmerge { right: 8px; font-size: 12.5px; }
   .t-cmd { flex-direction: column; } .t-cmd-l { height: 44px; } .t-cmd .t-btn { justify-content: center; }
   .t-lanes { margin-top: 40px; padding-top: 0; }
   .t-lanes-tag { position: relative; margin: 0 0 12px auto; display: flex; width: fit-content; max-width: 100%; }
   .t-pop { display: none; }
   .t-cmd-l { height: 46px; }
 }
+
+/* ?only=<section>: one section alone, even breathing room, nothing else on the page */
+.only .t-nav, .only main > section:not(.solo), .only .t-foot:not(.solo), .only-foot main { display: none !important; }
+.only .solo { padding-top: 128px !important; padding-bottom: 128px !important; margin-top: 0 !important; margin-bottom: 0 !important; }
 </style>
 </head>
 <body>
@@ -400,7 +479,7 @@ p { text-wrap: pretty; }
 
 <header class="t-nav">
   <div class="t-in">
-    <a class="t-lock" href="#top" aria-label="Tare home"><svg viewBox="186 186 1500 1500"><use href="#mark"/></svg>Tare</a>
+    <a class="t-lock" href="#top" aria-label="Tare home"><svg viewBox="0 0 1500 1500"><use href="#mark"/></svg>Tare</a>
     <nav class="t-links" aria-label="Main">
       <a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#customers">Customers</a><a href="#docs">Docs</a>
     </nav>
@@ -415,7 +494,7 @@ p { text-wrap: pretty; }
         <h1 class="t-h1 rv"><span class="ln"><span>Coding agents,</span><i class="rail" aria-hidden="true"></i></span><span class="ln"><i class="rail short" aria-hidden="true"></i><span class="hl">paid when they ship.</span><i class="rail" aria-hidden="true"></i></span></h1>
         <div class="t-hero-side rv">
           <p>Tare runs six agents on every task, checks each attempt against your tests, and opens one pull request. Retries and dead ends are never billed.</p>
-          <div class="t-cmd"><span class="t-cmd-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg>Assign LIN-482 to Tare</span><a class="t-btn" href="/live/tare/app/#/new">Start a task</a></div>
+          <div class="t-cmd"><span class="t-cmd-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg>Assign LIN-482 to Tare</span><a class="t-btn" href="/live/tare/app/#/new">Run it <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
           <small>Or mention @tare on any issue in Linear or GitHub.</small>
         </div>
       </div>
@@ -446,7 +525,7 @@ p { text-wrap: pretty; }
 
   <section class="t-sec t-tare">
     <div class="t-in">
-      <div class="t-scale rv" aria-hidden="true"><svg viewBox="186 186 1500 1500"><use href="#mark"/></svg></div>
+      <div class="t-scale rv" aria-hidden="true"><svg viewBox="0 0 1500 1500"><use href="#mark"/></svg></div>
       <div class="t-tare-copy">
         <h2 class="rv">A tare is the empty box. <span class="g">You shouldn't pay for it.</span></h2>
         <p class="rv">Most agent tools bill every token, including the retries, the loops and the attempts nobody merges. Tare takes that weight off the scale and bills the change that lands in your main branch.</p>
@@ -490,45 +569,37 @@ p { text-wrap: pretty; }
   <section class="t-sec" id="features">
     <div class="t-in">
       <div class="t-head rv"><h2>Built for real codebases, <span class="g">not demos.</span></h2><p>Everything around the agents that makes their work safe to merge.</p></div>
-      <div class="t-bento">
+      <div class="t-bento" data-bento>
         <article class="t-cell c-models rv">
-          <div class="t-vis">
-            <ul class="t-wins" data-wins>
-              <li class="top"><span>Claude Opus</span><i style="--w:41"></i><b>41%</b></li>
-              <li><span>GPT</span><i style="--w:22"></i><b>22%</b></li>
-              <li><span>Gemini</span><i style="--w:18"></i><b>18%</b></li>
-              <li><span>Mistral</span><i style="--w:11"></i><b>11%</b></li>
-              <li><span>Qwen Coder</span><i style="--w:8"></i><b>8%</b></li>
-            </ul>
-            <p class="t-vis-cap">Merged attempts on your repository, last 30 days</p>
-          </div>
+          <div class="t-vis"><div class="t-heat" data-heat aria-hidden="true"><div class="t-heat-h"><span>Merged attempts per model</span><span>30 days</span></div><div class="t-heat-rows"></div><div class="t-route"><div class="t-route-bar"></div><span></span></div></div></div>
           <div class="t-cell-copy"><h3>Any model, judged on results</h3><p>Tare learns which model wins on your codebase and gives it more of the work.</p></div>
         </article>
         <article class="t-cell rv">
-          <div class="t-vis"><div class="t-boxes" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div class="t-vis"><div class="t-ps" data-ps aria-hidden="true"><div class="t-ps-key"><i class="t-lk"></i>Secrets scoped to LIN-482</div><div class="t-ps-r t-ps-h"><span>Sandbox</span><span>Model</span><span>CPU</span><span>State</span></div></div></div>
           <div class="t-cell-copy"><h3>A sandbox per attempt</h3><p>Its own container, with secrets scoped to the task.</p></div>
         </article>
         <article class="t-cell rv">
-          <div class="t-vis"><ul class="t-tree" aria-hidden="true"><li>checkout/</li><li class="in ok">retry.ts</li><li class="in ok">retry.test.ts</li><li class="no">payments/</li><li class="in no">charge.ts</li></ul></div>
+          <div class="t-vis"><div class="t-tree" data-scope aria-hidden="true"></div></div>
           <div class="t-cell-copy"><h3>Scope guard</h3><p>Edits outside the issue are blocked before review.</p></div>
         </article>
         <article class="t-cell rv">
-          <div class="t-vis"><div class="t-cap"><b>$42</b><span>of $200 this week</span><div><i style="width:21%"></i></div></div></div>
+          <div class="t-vis"><div class="t-spend" data-spend aria-hidden="true"><div class="t-spend-n"><b>$0</b><span>of $200 this week</span></div><svg class="t-chart" viewBox="0 0 280 150"></svg></div></div>
           <div class="t-cell-copy"><h3>Spend caps</h3><p>A weekly cap per repository. Tare stops before it.</p></div>
         </article>
         <article class="t-cell rv">
-          <div class="t-vis"><div class="t-replay" aria-hidden="true"><div class="t-rp-line"><i></i><i></i><i class="on"></i><i></i><i></i><u></u></div><span>Step 3 of 5, running tests</span></div></div>
+          <div class="t-vis"><div class="t-rp" data-replay aria-hidden="true"></div></div>
           <div class="t-cell-copy"><h3>Replay any attempt</h3><p>Step through what an agent tried, even the ones you threw away.</p></div>
         </article>
-        <article class="t-cell wide rv">
-          <div class="t-vis"><div class="t-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><div><b>Tare <span>merged #1284</span></b><p>Fix the flaky checkout retry test. 4 of 4 checks passed, billed $1.84.</p></div></div></div>
-          <div class="t-cell-copy"><h3>Lands where your team talks</h3><p>Results post to Slack and Linear, with the pull request one click away.</p></div>
-        </article>
-        <article class="t-cell wide rv">
-          <div class="t-vis"><div class="t-where" aria-hidden="true"><span class="on">Tare cloud</span><span>Your cloud</span><em>AWS, GCP, Azure or bare metal</em></div></div>
+        <article class="t-cell rv">
+          <div class="t-vis"><div class="t-cloud" data-cloud aria-hidden="true"><div class="t-tog"><span>Tare cloud</span><span>Your cloud</span><u></u></div><div class="t-racks"></div><em></em></div></div>
           <div class="t-cell-copy"><h3>Run it in your own cloud</h3><p>Self-hosted runners keep code on your machines, at the same price per change.</p></div>
         </article>
+        <article class="t-cell wide rv">
+          <div class="t-vis"><div class="t-feed" data-feed aria-hidden="true"><div class="t-feed-h"><svg viewBox="0 0 24 24"><use href="#i-slack"/></svg><b>#eng-merges</b><span>Synced with Linear</span><svg viewBox="0 0 24 24"><use href="#i-linear"/></svg></div><div class="t-feed-l"></div></div></div>
+          <div class="t-cell-copy"><h3>Lands where your team talks</h3><p>Results post to Slack and Linear, with the pull request one click away.</p></div>
+        </article>
       </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-slack" viewBox="0 0 24 24"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></symbol><symbol id="i-linear" viewBox="0 0 24 24"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></symbol></svg>
     </div>
   </section>
 
@@ -598,10 +669,10 @@ p { text-wrap: pretty; }
   <section class="t-end" id="start">
     <svg class="t-ring" viewBox="0 0 1600 700" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="800" cy="350" rx="760" ry="300"/></svg>
     <div class="t-in">
-      <svg class="t-end-mark rv" viewBox="186 186 1500 1500" aria-hidden="true"><use href="#mark"/></svg>
+      <svg class="t-end-mark rv" viewBox="0 0 1500 1500" aria-hidden="true"><use href="#mark"/></svg>
       <h2 class="rv">Ship the change, <span class="m">not the tokens.</span></h2>
       <p class="rv">Connect a repository and assign your first issue in two minutes.</p>
-      <div class="t-ctas rv"><a class="t-btn" href="/live/tare/app/#/new">Start a task</a><a class="t-btn line" href="#demo">Book a demo</a></div>
+      <div class="t-ctas rv"><a class="t-btn" href="/live/tare/app/#/new">Connect a repository</a><a class="t-btn line" href="#demo">Book a demo</a></div>
     </div>
   </section>
 </main>
@@ -609,7 +680,7 @@ p { text-wrap: pretty; }
 <footer class="t-foot">
   <div class="t-in">
     <div class="t-foot-top">
-      <div class="t-foot-brand"><a class="t-lock" href="#top"><svg viewBox="186 186 1500 1500"><use href="#mark"/></svg>Tare</a><p>Coding agents you only pay for when they ship.</p>
+      <div class="t-foot-brand"><a class="t-lock" href="#top"><svg viewBox="0 0 1500 1500"><use href="#mark"/></svg>Tare</a><p>Coding agents you only pay for when they ship.</p>
         <div class="t-social"><a href="#x" aria-label="Tare on X"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="#github" aria-label="Tare on GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="#discord" aria-label="Tare on Discord"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
       </div>
       <nav class="t-foot-cols" aria-label="Footer">
@@ -622,7 +693,11 @@ p { text-wrap: pretty; }
     <div class="t-foot-end"><span>© 2026 Tare</span><span>Made for teams who review, not babysit.</span></div>
   </div>
 </footer>
-<script>const XMODE = /[?&]x\b/.test(location.search)
+<script>/* ?only=<section> shows one section alone, settled, for showcase captures */
+const QS = new URLSearchParams(location.search), STILL = QS.get("only"), PLAY = QS.get("solo"), ONLY = STILL || PLAY
+const SOLO = { hero: ".t-hero", stack: ".t-stack", tare: ".t-tare", how: "#how", features: "#features", review: "#review", pricing: "#pricing", customers: "#customers", faq: "#faq", start: "#start", footer: ".t-foot" }
+if (ONLY && SOLO[ONLY]) { document.documentElement.classList.add("only"); document.querySelector(SOLO[ONLY]).classList.add("solo"); if (ONLY === "footer") document.documentElement.classList.add("only-foot") }
+const XMODE = /[?&]x\b/.test(location.search) || !!STILL
 if (XMODE) document.documentElement.classList.add("x")
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -633,7 +708,8 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
   e.target.style.transitionDelay = Math.min(sib.indexOf(e.target), 4) * 70 + "ms"
   e.target.classList.add("in"); io.unobserve(e.target)
 }), { rootMargin: "0px 0px -10% 0px" })
-document.querySelectorAll(".rv").forEach((el) => (XMODE ? el.classList.add("in") : io.observe(el)))
+const reveal = () => document.querySelectorAll(".rv").forEach((el) => (XMODE ? el.classList.add("in") : io.observe(el)))
+if (PLAY) setTimeout(reveal, 300); else reveal() /* ?solo= (video capture): a short beat before things reveal */
 
 /* ---------- the run: six agents, one issue, one merge ---------- */
 const AGENTS = [
@@ -743,7 +819,7 @@ if (lanesEl) {
       .map(([v, d]) => `<span class="t-pill"><i></i><b>${v}</b>${d}</span>`)
       .concat(CKN.map((n, i) => `<span class="t-pill"><i class="${a.ck[i] ? "ok" : "no"}"></i><b>${n}</b>${a.ck[i] ? PASS[i] : FAIL[i]}</span>`)).join("")
     const el = document.createElement("div"); el.className = "t-lane"
-    el.innerHTML = `<span class="t-lane-n"><i></i>${a.nm}<em>Queued</em></span><span class="t-track"><span class="t-strip">${steps}${steps}</span></span><span class="t-merge">Merged #1284 · $${a.cost.toFixed(2)}</span>`
+    el.innerHTML = `<span class="t-lane-n"><i></i>${a.nm}<em>Queued</em></span><span class="t-track"><span class="t-strip">${steps}${steps}</span></span><span class="t-lmerge">Merged #1284 · $${a.cost.toFixed(2)}</span>`
     rowsEl.appendChild(el)
     return { a, el, strip: el.querySelector(".t-strip"), sq: el.querySelector(".t-lane-n i"), st: el.querySelector(".t-lane-n em"), speed: 38 + ((k * 13) % 5) * 7, key: "" }
   })
@@ -776,11 +852,150 @@ if (lanesEl) {
       const lost = AGENTS.filter((_, i) => i !== WIN).reduce((s, x) => s + x.cost, 0)
       foot.innerHTML = decided ? `<b>Billed $${AGENTS[WIN].cost.toFixed(2)}</b> for one merged change. Five attempts, $${lost.toFixed(2)} of tokens, not billed.` : "Six attempts in parallel. You only pay for the one you merge." }
   }
-  if (REDUCED || XMODE) drawL(DECIDE + 1)
+  if (STILL) { /* still for showcase: merged state, no popup, winner's chips placed clear of the merge chip and the edge fades */
+    drawL(DECIDE + 4)
+    const fit = () => { const L = lanes[WIN], tr = L.el.querySelector(".t-track").getBoundingClientRect(), mg = L.el.querySelector(".t-lmerge").getBoundingClientRect()
+      const lo = tr.left + tr.width * 0.05, hi = mg.left - 24, w = widths[WIN] || 1
+      for (let x = 0; x > -w; x -= 2) { L.strip.style.transform = `translate(${x}px, -50%)`
+        if ([...L.strip.children].every((c) => { const b = c.getBoundingClientRect(); return b.right < tr.left || b.left > tr.right || (b.left >= lo && b.right <= hi) })) return } }
+    fit(); document.fonts && document.fonts.ready.then(() => { measure(); fit() }) }
+  else if (REDUCED || XMODE) drawL(DECIDE + 1)
   else { let vis = true, last = performance.now(), acc = 0
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; last = performance.now() }).observe(lanesEl)
     const tick = (now) => { if (vis) { acc += Math.min(100, now - last) / 1000; if (acc > LOOP) { acc = 0; lanes.forEach((l) => (l.key = "")) } drawL(acc) } last = now; requestAnimationFrame(tick) }
     drawL(0); requestAnimationFrame(tick) }
+}
+
+
+/* ---------- features bento: each card runs a working fragment of the product ---------- */
+{
+  const seed = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909), (s >>>= 0) / 4294967296))
+  const later = (ms, fn) => setTimeout(fn, ms)
+  const live = (sel, run) => { const el = document.querySelector(sel); if (!el) return
+    if (XMODE || REDUCED) return run(el, true)
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); later(350, () => run(el, false)) } }, { threshold: 0.2 }).observe(el) }
+
+  /* models: a 30-day grid of merges per model; a new day keeps arriving, routing follows the results */
+  live("[data-heat]", (el, still) => {
+    const M = [["Claude Opus", 0.46], ["GPT", 0.22], ["Gemini", 0.16], ["Mistral", 0.1], ["Qwen Coder", 0.06]], rnd = seed(5)
+    const host = el.querySelector(".t-heat-rows"), N = innerWidth < 640 ? 14 : 30
+    const lvl = (s) => Math.min(3, Math.floor(rnd() * (1 + s * 8.5)))
+    const data = M.map(([, s]) => Array.from({ length: N }, () => lvl(s)))
+    const rows = M.map(([nm], k) => { const r = document.createElement("div"); r.className = "t-heat-r" + (k ? "" : " top")
+      r.innerHTML = `<span>${nm}</span><div class="t-heat-c">${"<i></i>".repeat(N)}</div><b></b>`; host.appendChild(r)
+      return { cells: [...r.querySelectorAll("i")], pct: r.querySelector("b") } })
+    const bar = el.querySelector(".t-route-bar"), txt = el.querySelector(".t-route span")
+    bar.innerHTML = M.map(() => "<i></i>").join(""); const segs = [...bar.children]
+    const paint = () => { const tot = data.map((d) => d.reduce((a, b) => a + b, 0)), all = tot.reduce((a, b) => a + b, 0)
+      rows.forEach((r, k) => { r.cells.forEach((c, j) => { c.classList.remove("l1", "l2", "l3"); if (data[k][j]) c.classList.add("l" + data[k][j]) }); r.pct.textContent = Math.round((tot[k] / all) * 100) + "%" })
+      segs.forEach((s, k) => (s.style.flexGrow = tot[k]))
+      txt.innerHTML = `Routing <b>${Math.round((tot[0] / all) * 100)}%</b> of new tasks to Claude Opus` }
+    paint()
+    if (still) { rows.forEach((r) => r.cells.forEach((c) => c.classList.add("on"))); return }
+    for (let j = 0; j < N; j++) later(j * 28, () => rows.forEach((r) => r.cells[j].classList.add("on")))
+    const day = () => { data.forEach((d, k) => { d.shift(); d.push(lvl(M[k][1])) }); paint(); later(1500, day) }
+    later(N * 28 + 1200, day)
+  })
+
+  /* sandboxes: a live process table; each attempt runs, then passes or fails, then a new one starts */
+  live("[data-ps]", (el, still) => {
+    const rnd = seed(9), MODELS = ["Claude Opus", "GPT", "Gemini", "Claude Sonnet", "Mistral", "Qwen Coder"], hex = () => Math.floor(rnd() * 65535).toString(16).padStart(4, "0")
+    const rows = MODELS.map((m) => { const r = document.createElement("div"); r.className = "t-ps-r"
+      r.innerHTML = `<span class="id">sbx-${hex()}</span><span>${m}</span><span class="cpu">${"<i></i>".repeat(8)}</span><span class="st"></span>`; el.appendChild(r)
+      return { r, id: r.querySelector(".id"), cpu: [...r.querySelectorAll(".cpu i")], st: r.querySelector(".st"), state: "" } })
+    const set = (x, s) => { x.state = s; x.r.className = "t-ps-r " + s; x.st.textContent = { run: "Running", ok: "Passed", no: "Failed", q: "Queued" }[s] }
+    if (still) { ["ok", "run", "no", "run", "run", "no"].forEach((s, k) => set(rows[k], s)); rows.forEach((x) => x.cpu.forEach((i) => (i.style.height = 2 + Math.floor(rnd() * 10) + "px"))); return }
+    rows.forEach((x) => set(x, "q"))
+    const run = (x) => { set(x, "run"); later(1800 + rnd() * 3200, () => { set(x, rnd() > 0.5 ? "ok" : "no")
+      later(1600, () => { x.id.textContent = "sbx-" + hex(); set(x, "q"); later(400, () => run(x)) }) }) }
+    rows.forEach((x, k) => later(200 + k * 220, () => run(x)))
+    const tick = () => { rows.forEach((x) => { if (x.state === "run") x.cpu.forEach((i) => (i.style.height = 2 + Math.floor(rnd() * 10) + "px")) }); later(180, tick) }; tick()
+  })
+
+  /* scope guard: edits inside the issue land, the one outside it is struck out and kept out of review */
+  live("[data-scope]", (el, still) => {
+    const T = [["dir", "checkout/"], ["f", "retry.ts", 4, 2, "+24 −11"], ["f", "retry.test.ts", 3, 1, "+16 −2"], ["dir", "lib/"], ["f", "clock.ts", 1, 0, "+2 −0"], ["dir", "payments/"], ["f bad", "charge.ts", 0, 0, "Blocked"]]
+    el.innerHTML = T.map(([k, nm, a, d, n]) => k === "dir" ? `<div class="row dir">${nm}</div>`
+      : `<div class="row ${k}">${k.includes("bad") ? `<s>${nm}</s>` : nm}<span class="ds">${Array.from({ length: 5 }, (_, j) => `<i class="${j < a ? "a" : j < a + d ? "d" : ""}"></i>`).join("")}</span><span class="n">${n}</span></div>`).join("")
+      + `<span class="scope"></span><p class="note"><b>payments/</b> is outside LIN-482. Kept out of review.</p>`
+    const rows = [...el.querySelectorAll(".row.f")], sc = el.querySelector(".scope"), note = el.querySelector(".note")
+    const all = [...el.querySelectorAll(".row")]; sc.style.top = all[0].offsetTop + 4 + "px"; sc.style.height = all[4].offsetTop + all[4].offsetHeight - all[0].offsetTop - 8 + "px"
+    if (still) { rows.slice(0, 3).forEach((r) => r.classList.add("ok")); rows[3].classList.add("blk"); note.classList.add("on"); return }
+    const cycle = () => { rows.forEach((r) => r.classList.remove("ok", "blk", "hit")); note.classList.remove("on")
+      rows.slice(0, 3).forEach((r, k) => later(500 + k * 650, () => r.classList.add("ok")))
+      later(2700, () => rows[3].classList.add("blk", "hit")); later(3100, () => note.classList.add("on")); later(6800, cycle) }
+    cycle()
+  })
+
+  /* spend: running total against the cap, daily bars, and the projection for the week */
+  live("[data-spend]", (el, still) => {
+    const svg = el.querySelector("svg"), num = el.querySelector("b"), W = 280, H = 150, L = 34, T = 10, B = 20
+    const D = [8, 12, 6, 10, 6], C = D.reduce((a, v, i) => (a.push((a[i - 1] || 0) + v), a), []), x = (i) => L + (i + 0.5) * ((W - L) / 7), y = (v) => T + (1 - v / 200) * (H - T - B)
+    const pts = C.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")
+    svg.innerHTML = [0, 100, 200].map((v) => `<line class="${v === 200 ? "cap" : "grid"}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 3.5}" text-anchor="end">$${v}</text>`).join("")
+      + `<text x="${W}" y="${y(200) - 6}" text-anchor="end">Cap</text>`
+      + D.map((v, i) => `<rect class="bar" x="${x(i) - 5}" y="${y(0) - v * 2.2}" width="10" height="${v * 2.2}"/>`).join("")
+      + `<polyline class="line" points="${pts}"/>` + C.map((v, i) => `<rect class="dot" x="${x(i) - 3}" y="${y(v) - 3}" width="6" height="6"/>`).join("")
+      + `<polyline class="proj" points="${x(4)},${y(42)} ${x(6)},${y(71)}"/><text class="projt" x="${x(6) + 6}" y="${y(71) - 8}" text-anchor="end">Projected $71</text>`
+      + ["M", "T", "W", "T", "F", "S", "S"].map((d, i) => `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${d}</text>`).join("")
+    const line = svg.querySelector(".line"), len = line.getTotalLength(), bars = [...svg.querySelectorAll(".bar")], dots = [...svg.querySelectorAll(".dot")], proj = svg.querySelectorAll(".proj, .projt")
+    line.style.strokeDasharray = len
+    const done = () => { bars.forEach((b) => b.classList.add("on")); dots.forEach((d) => d.classList.add("on")); line.style.strokeDashoffset = 0; proj.forEach((p) => p.classList.add("on")); num.textContent = "$42" }
+    if (still) return done()
+    const cycle = () => { line.style.transition = "none"; line.style.strokeDashoffset = len; line.getBoundingClientRect(); line.style.transition = ""
+      bars.forEach((b) => b.classList.remove("on")); dots.forEach((d) => d.classList.remove("on")); proj.forEach((p) => p.classList.remove("on")); num.textContent = "$0"
+      later(200, () => (line.style.strokeDashoffset = 0))
+      D.forEach((_, i) => later(250 + i * 260, () => { bars[i].classList.add("on"); dots[i].classList.add("on"); num.textContent = "$" + C[i] }))
+      later(1800, () => proj.forEach((p) => p.classList.add("on"))); later(6500, cycle) }
+    cycle()
+  })
+
+  /* replay: a playhead scrubs the attempt's activity; the step and its log follow */
+  live("[data-replay]", (el, still) => {
+    const rnd = seed(21), NB = 64, S = [["Read", 0, "11 files in checkout/"], ["Plan", 0.16, "Retry with a fake clock"], ["Edit", 0.3, "retry.ts +24 −11"], ["Test", 0.62, "412 tests, all passed"], ["Merge", 0.86, "#1284 opened and merged"]]
+    el.innerHTML = `<div class="t-rp-top"><b>Attempt 3 of 6, Claude Opus</b><span class="tm">0:00</span></div><div class="t-rp-strip">${Array.from({ length: NB }, (_, k) => `<i style="height:${6 + Math.round(rnd() * 34 * (0.5 + 0.5 * Math.sin(k / 5)))}px"></i>`).join("")}<span class="t-rp-head"></span></div>`
+      + `<div class="t-rp-ticks">${S.map(([n, at]) => `<span style="left:${at * 100}%">${n}</span>`).join("")}</div><p class="t-rp-now"></p><p class="t-rp-log"></p>`
+    const bars = [...el.querySelectorAll(".t-rp-strip i")], head = el.querySelector(".t-rp-head"), ticks = [...el.querySelectorAll(".t-rp-ticks span")], now = el.querySelector(".t-rp-now"), log = el.querySelector(".t-rp-log"), tm = el.querySelector(".tm")
+    let last = -1
+    const at = (p) => { head.style.left = p * 100 + "%"; const k = S.reduce((a, s, i) => (p >= s[1] ? i : a), 0)
+      bars.forEach((b, i) => { const q = i / NB; b.className = q < p ? (q >= S[k][1] ? "cur" : "past") : "" })
+      const s = Math.round(p * 46); tm.textContent = `0:${String(s).padStart(2, "0")} of 0:46`
+      if (k !== last) { last = k; ticks.forEach((t, i) => t.classList.toggle("on", i === k)); now.innerHTML = `Step ${k + 1} of 5 <span>${S[k][0]}</span>`; log.textContent = S[k][2] } }
+    if (still) return at(0.48)
+    let p = 0, t0 = performance.now()
+    const frame = (t) => { p = Math.min(1, (t - t0) / 9000); at(p); if (p < 1) requestAnimationFrame(frame); else later(1400, () => { t0 = performance.now(); last = -1; requestAnimationFrame(frame) }) }
+    requestAnimationFrame(frame)
+  })
+
+  /* cloud: switch where it runs; regions relabel, runners keep working */
+  live("[data-cloud]", (el, still) => {
+    const rnd = seed(13), racks = el.querySelector(".t-racks"), em = el.querySelector("em")
+    const R = { tare: ["us-east-1", "eu-west-1", "eu-central-1"], you: ["aws us-east-2", "gcp europe-west4", "on-prem rack 3"] }
+    racks.innerHTML = [0, 1, 2].map(() => `<div class="t-rack"><span></span><div>${"<p><i></i><i></i><i></i><i></i><u><b></b></u></p>".repeat(6)}</div></div>`).join("")
+    const labels = [...racks.querySelectorAll(".t-rack > span")], leds = [...racks.querySelectorAll("p i")], loads = [...racks.querySelectorAll("p u b")]
+    const busy = () => { const n = loads.filter((b) => parseFloat(b.style.width) > 50).length; em.innerHTML = `<span><b>18</b> runners</span><span><b>${n}</b> busy</span>` }
+    const label = (you) => labels.forEach((l, i) => (l.textContent = (you ? R.you : R.tare)[i]))
+    leds.forEach((l) => rnd() > 0.65 && l.classList.add("on")); loads.forEach((b) => (b.style.width = Math.round(rnd() * 100) + "%")); label(false); busy()
+    if (still) return
+    const blink = () => { for (let n = 0; n < 5; n++) leds[Math.floor(rnd() * leds.length)].classList.toggle("on"); loads[Math.floor(rnd() * loads.length)].style.width = Math.round(rnd() * 100) + "%"; busy(); later(140, blink) }; blink()
+    let you = false; const flip = () => { you = !you; el.classList.toggle("you", you); label(you); later(you ? 3000 : 2400, flip) }; later(1600, flip)
+  })
+
+  /* feed: results post into the channel, newest on top */
+  live("[data-feed]", (el, still) => {
+    const list = el.querySelector(".t-feed-l")
+    const P = [["Merged", "#1284", "Fix the flaky checkout retry test", "+42 −13", "$1.84"], ["Closed", "LIN-479", "Invoice dates in the wrong timezone", "+18 −6", "$0.92"],
+      ["Merged", "#1287", "Retry backoff for webhook delivery", "+67 −20", "$2.10"], ["Closed", "LIN-486", "Flaky session test in CI", "+29 −4", "$1.33"]]
+    const mk = ([v, ref, t, df, c]) => { const m = document.createElement("div"); m.className = "t-msg"
+      m.innerHTML = `<span class="av"><svg viewBox="0 0 1500 1500"><use href="#mark"/></svg></span><div><div class="hd"><b>Tare</b><time></time></div><p>${v} <a>${ref}</a> ${t}</p><div class="ft"><span class="ck"><i></i><i></i><i></i><i></i></span><span class="cks-l">4 of 4 checks</span><span>${df}</span><span>Billed ${c}</span><span class="go">View pull request</span></div></div>`; return m }
+    const ages = () => [...list.children].forEach((m, k) => { m.querySelector("time").textContent = ["now", "4 min ago"][k] || ""; m.classList.toggle("old", k > 0) })
+    let n = 0
+    const push = (anim) => { const m = mk(P[n++ % P.length]); if (anim) m.classList.add("enter"); list.prepend(m); while (list.children.length > 2) list.lastChild.remove(); ages()
+      if (anim) requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("enter"))) }
+    push(false); push(false)
+    if (still) return
+    const loop = () => { push(true); later(2800, loop) }; later(1800, loop)
+  })
 }
 </script>
 </body>
