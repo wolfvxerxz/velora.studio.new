@@ -229,7 +229,7 @@ p { text-wrap: pretty; }
 .t-stats span, .t-terms span, .t-steps p, .t-stack p { text-wrap: balance; }
 
 /* ---------- bento: every card runs a working fragment of the product, copy pinned to the bottom ---------- */
-.t-bento { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 410px; gap: 12px; }
+.t-bento { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 372px; gap: 12px; }
 .t-cell { display: flex; flex-direction: column; background: var(--ink-2); min-width: 0; overflow: hidden; }
 .t-cell.c-models, .t-cell.wide { grid-column: span 2; }
 .t-vis { flex: 1; min-height: 0; position: relative; padding: 28px 32px 0; font-size: 13px; color: var(--dim); }
@@ -376,7 +376,8 @@ p { text-wrap: pretty; }
 @media (max-width: 1080px) {
   .t-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
   .t-cell { min-height: 340px; }
-  .t-cell.c-models, .t-cell.wide { grid-column: span 2; }
+  .t-cell.c-models { grid-column: span 2; }
+  .t-cell.wide { grid-column: span 1; }
   .t-voices { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) { .t-faq { grid-template-columns: 1fr; gap: 40px; } }
@@ -472,6 +473,29 @@ p { text-wrap: pretty; }
 /* ?only=<section>: one section alone, even breathing room, nothing else on the page */
 .only .t-nav, .only main > section:not(.solo), .only .t-foot:not(.solo), .only-foot main { display: none !important; }
 .only .solo { padding-top: 128px !important; padding-bottom: 128px !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+
+/* replay sits in the middle of its card instead of hugging the top */
+.t-vis:has(.t-rp) { display: flex; flex-direction: column; justify-content: center; padding-bottom: 12px; }
+
+/* narrow feed card: keep each message footer on one line */
+.t-msg .ft span { white-space: nowrap; }
+.t-feed { container-type: inline-size; }
+@container (max-width: 460px) { .t-msg .ft .cks-l, .t-msg .ft > span:nth-child(3) { display: none; } }
+
+/* wide cards have room: let the line run instead of breaking early */
+.t-cell.wide .t-cell-copy p { max-width: none; }
+.t-vis:has(.t-cloud), .t-vis:has(.t-feed) { display: flex; flex-direction: column; justify-content: center; padding-bottom: 12px; }
+.t-vis { padding-top: 24px; }
+.t-vis:has(.t-rp), .t-vis:has(.t-cloud), .t-vis:has(.t-feed) { padding-bottom: 0; }
+.t-cell { min-height: 0; }
+@media (max-width: 1080px) { .t-cell { min-height: 300px; } }
+/* replay: more air between header, strip, ticks and the step text */
+.t-rp-top { margin-bottom: 24px; }
+.t-rp-strip { height: 52px; }
+.t-rp-ticks { margin-top: 12px; }
+.t-rp-now { margin-top: 22px; }
+#features .t-head p { max-width: none; }
+.t-cell-copy p { max-width: none; }
 </style>
 </head>
 <body>
@@ -576,7 +600,7 @@ p { text-wrap: pretty; }
         </article>
         <article class="t-cell rv">
           <div class="t-vis"><div class="t-ps" data-ps aria-hidden="true"><div class="t-ps-key"><i class="t-lk"></i>Secrets scoped to LIN-482</div><div class="t-ps-r t-ps-h"><span>Sandbox</span><span>Model</span><span>CPU</span><span>State</span></div></div></div>
-          <div class="t-cell-copy"><h3>A sandbox per attempt</h3><p>Its own container, with secrets scoped to the task.</p></div>
+          <div class="t-cell-copy"><h3>A sandbox per attempt</h3><p>Its own container, secrets scoped to the task.</p></div>
         </article>
         <article class="t-cell rv">
           <div class="t-vis"><div class="t-tree" data-scope aria-hidden="true"></div></div>
@@ -588,7 +612,7 @@ p { text-wrap: pretty; }
         </article>
         <article class="t-cell rv">
           <div class="t-vis"><div class="t-rp" data-replay aria-hidden="true"></div></div>
-          <div class="t-cell-copy"><h3>Replay any attempt</h3><p>Step through what an agent tried, even the ones you threw away.</p></div>
+          <div class="t-cell-copy"><h3>Replay any attempt</h3><p>Step through every attempt, even the rejects.</p></div>
         </article>
         <article class="t-cell rv">
           <div class="t-vis"><div class="t-cloud" data-cloud aria-hidden="true"><div class="t-tog"><span>Tare cloud</span><span>Your cloud</span><u></u></div><div class="t-racks"></div><em></em></div></div>
