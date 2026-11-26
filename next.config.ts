@@ -38,10 +38,15 @@ const nextConfig: NextConfig = {
       return [{ source: "/live/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]
     },
     async rewrites() {
-      return [
-        { source: "/live/:site", destination: "/live/:site/index.html" },
-        { source: "/live/:site/:page", destination: "/live/:site/:page/index.html" },
-      ]
+      return {
+        // the homepage is a single static page (public/home.html, built from ~/velora-steel/build.py)
+        beforeFiles: [{ source: "/", destination: "/home.html" }],
+        afterFiles: [
+          { source: "/live/:site", destination: "/live/:site/index.html" },
+          { source: "/live/:site/:page", destination: "/live/:site/:page/index.html" },
+        ],
+        fallback: [],
+      }
     },
   }),
   reactStrictMode: true,

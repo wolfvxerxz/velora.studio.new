@@ -1,0 +1,5 @@
+<svg width="300" height="300" viewBox="-50 -50 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="g" x="-50" y="-50" width="100" height="100" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3.2"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -11"/></filter>
+<mask id="h" maskUnits="userSpaceOnUse" x="-50" y="-50" width="100" height="100"><rect x="-50" y="-50" width="100" height="100" fill="#fff"/><circle r="9" fill="#000"/></mask></defs>
+<g mask="url(#h)"><g filter="url(#g)" fill="#F3F0EA"><circle r="18"/><circle cx="16.97" cy="16.97" r="14"/><circle cx="-16.97" cy="16.97" r="14"/><circle cx="-16.97" cy="-16.97" r="14"/><circle cx="16.97" cy="-16.97" r="14"/></g></g>
+</svg>
