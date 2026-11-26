@@ -98,7 +98,7 @@ const SCENES = {
     g += `<text x="104" y="350" font-family="DM Sans" font-weight="600" font-size="180" letter-spacing="-6" fill="#F5EFE8">$${price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</text>`
     g += `<text x="112" y="420" font-family="DM Sans" font-weight="600" font-size="44" fill="#FF5A19">+${(2.91 * ease(cl((t - 0.3) / 2.6))).toFixed(2)}%</text></g>`
     const av = back(cl((t - 2.3) / 0.6)) * (1 - OUT(t))
-    g += `<g transform="translate(1520 108) scale(${0.9 * Math.max(0, av)})"><path d="M8 94 23.5 20Q26 8 38 8H62Q74 8 76.5 20L92 94H64.4L50 40 35.6 94Z" fill="#FF5A19"/></g>`
+    g += `<g transform="translate(1520 108) scale(${0.9 * Math.max(0, av)})"><path d="M8.4 89V52.6a41.6 41.6 0 0 1 83.2 0V89H70.8V52.6a20.8 20.8 0 0 0-41.6 0V89ZM38.3 52.6a11.7 11.7 0 1 0 23.4 0a11.7 11.7 0 1 0-23.4 0Z" fill="#FF5A19"/></g>`
     g += text(t, 2.5, 1630, 182, "Atlas", { font: "DM Sans", size: 84, weight: 600, fill: "#F5EFE8", ls: -3 })
     return g
   },

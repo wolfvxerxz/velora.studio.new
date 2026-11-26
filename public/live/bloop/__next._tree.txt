@@ -1,5 +1,5 @@
-:HL["/live/bloop/_next/static/chunks/0xqiht-_45wfz.css","style"]
-:HL["/live/bloop/_next/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/bloop/_next/static/chunks/1kgnouupsg56i.css","style"]
+:HL["/live/bloop/_next/static/media/07454f8ad8aaac57-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/live/bloop/mark.svg","image"]
 :HL["/live/bloop/app-store-badge.svg","image"]
 :HL["/live/bloop/coins/pickle.webp","image"]
@@ -19,5 +19,4 @@
 :HL["/live/bloop/people/sage.webp","image"]
 :HL["/live/bloop/people/mila.webp","image"]
 :HL["/live/bloop/people/nova.webp","image"]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"YOjV8MUbhzgED9meRUCNJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"8PLdhD7GVWNO0OEq69y5B"}
