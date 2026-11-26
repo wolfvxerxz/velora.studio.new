@@ -115,7 +115,7 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
         label: "Launch",
         title: "Slides and a profile for X",
         body: ["Six slides in one case-study board, each a frame of its own, and an X profile with the Greek key running along its banner."],
-        rows: [[PX("slide-04.webp"), PX("slide-05.webp")], [PX("slide-06.webp")], [PV("x-profile.mp4")]],
+        rows: [[PX("slide-04.webp")], [PX("slide-06.webp")], [PV("x-profile.mp4")]],
       },
     ],
     result: "Governance anyone can count, and nobody can buy.",
