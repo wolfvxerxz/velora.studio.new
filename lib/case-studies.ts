@@ -152,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
     cover: "/case/Streak/cover.webp",
     logo: "/icons/client-logos/Streak.svg",
     description:
-      "Brand, web app, landing page and iPhone app for Streak, a crypto wallet where each token is a community with a face. Trading earns XP for that community and moves you up its board, every wallet is a Noun, and the mark is a comet: the way every token streaks across the screen.",
+      "Brand, web app, landing page and iPhone app for Streak, a crypto wallet where each token is a community with a face. Trading earns XP for that community and moves you up its board, every wallet is a Noun, and the mark is a wave: two halves of one swing, the way every token moves across the screen.",
     work: [
       caseImg("Streak", "app-token.webp"),
       caseImg("Streak", "phones-trade.webp"),
@@ -297,7 +297,7 @@ export const caseStudies: CaseStudy[] = [
     cover: "/case/Atlas/landing-hero.webp",
     logo: "/icons/client-logos/Atlas.svg",
     description:
-      "Brand, web terminal, iOS app and landing page for Atlas, a trading platform covering crypto, stocks, gold and FX. Four surfaces in one language: a solid A, a mostly dark palette climbing to one orange that only ever means act, and an order ticket you read in one glance.",
+      "Brand, web terminal, iOS app and landing page for Atlas, a trading platform covering crypto, stocks, gold and FX. Four surfaces in one language: an arch holding a world, a mostly dark palette climbing to one orange that only ever means act, and an order ticket you read in one glance.",
     work: [
       caseVid("Atlas", "hero.mp4"),
       caseImg("Atlas", "1.webp"),
@@ -305,7 +305,6 @@ export const caseStudies: CaseStudy[] = [
       caseImg("Atlas", "3.webp"),
       caseImg("Atlas", "4.webp"),
       caseImg("Atlas", "5.webp"),
-      caseImg("Atlas", "6.webp"),
       caseImg("Atlas", "7.webp"),
       caseImg("Atlas", "8.webp"),
       caseImg("Atlas", "9.webp"),

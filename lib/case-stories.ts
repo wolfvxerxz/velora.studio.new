@@ -131,8 +131,8 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
     chapters: [
       {
         label: "Brand",
-        title: "A b, split down the middle",
-        body: ["A lowercase b built from two plain shapes, a stem and a round bowl, cut on the diagonal: white above the cut and a lime to aqua to blue gradient below it, the way a coin flips from nothing to live. In ink on the gradient, it holds a poster on its own."],
+        title: "A drop that reads as a b",
+        body: ["A lowercase b folded into one rounded drop, with the counter punched through. The lime to aqua to blue gradient runs through it, the way a coin goes from nothing to live. In ink on the gradient, it holds a poster on its own."],
         rows: [[BL("brand-mark.webp")], [BL("brand-poster.webp")], [BL("brand-icon.webp"), BL("brand-colour.webp")]],
       },
       {
@@ -218,8 +218,8 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
     chapters: [
       {
         label: "Brand",
-        title: "A comet with three trails",
-        body: ["One round head and three trails behind it, the way every token streaks across the hero. It stays monochrome, black on white or white on black, and leaves blue to the product."],
+        title: "Two halves, one wave",
+        body: ["Two half circles, one above the line and one below, so the mark reads as a wave in motion, the way every token streaks across the hero. It stays monochrome, black on white or white on black, and leaves blue to the product."],
         rows: [[S_("brand-cover.webp")], [S_("brand-mark.webp")], [S_("brand-lockup.webp"), S_("brand-icon.webp")], [S_("showcase.webp")]],
       },
       {
@@ -472,12 +472,12 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
       },
       {
         label: "Brand",
-        title: "One A, one orange",
+        title: "One arch, one orange",
         body: [
-          "Six rounds of exploration got us to a solid A with a doorway cut through it. We kept the letter and lost everything decorative.",
+          "Six rounds took us from a letter to an arch: shoulders carrying a world, the way Atlas carries every market in one account. Flat, solid, no decoration.",
           "The palette is mostly dark and climbs to a single orange that only ever means act. Green and red only ever mean price.",
         ],
-        rows: [[A("3.webp")], [A("4.webp")], [A("5.webp")], [A("6.webp")]],
+        rows: [[A("3.webp")], [A("4.webp")], [A("5.webp")]],
       },
       {
         label: "Web terminal",
