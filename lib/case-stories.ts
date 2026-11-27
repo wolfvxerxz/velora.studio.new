@@ -34,6 +34,7 @@ const TX = (f: string) => img("Tare", f)
 const TV = (f: string) => vid("Tare", f)
 const PX = (f: string) => img("Pnyx", f)
 const PV = (f: string) => vid("Pnyx", f)
+const CV = (f: string) => img("Calvyr", f)
 
 const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkItem }> = {
   tare: {
@@ -254,6 +255,54 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
       },
     ],
     result: "Eight communities, one wallet, and a reason to come back every morning.",
+  },
+  calvyr: {
+    headline: "A calorie tracker that knows the shelves of Idea, Maxi, GT Prom and Lidl",
+    intro: [
+      "Calvyr is a calorie tracker for people who shop in Serbia. It knows 4,528 products from Idea, Maxi, GT Prom and Lidl, reads anything else from a photo or a sentence, and keeps every read so it's never paid for twice.",
+      "We designed and built the brand and the iPhone app: graphite and white, lime, pink and blue for carbs, fat and protein, and a C folded from one ribbon.",
+    ],
+    vision: "Read once. Kept for good.",
+    hero: CV("cover.webp"),
+    chapters: [
+      {
+        label: "Brief",
+        title: "No app knew these shelves",
+        body: ["Every calorie app knew American groceries and guessed at the rest. Calvyr starts from the shops you actually walk into, with Serbian product names and an English interface."],
+        rows: [[CV("2.webp")]],
+      },
+      {
+        label: "Brand",
+        title: "A C folded from one ribbon",
+        body: ["Two slabs at 45 degrees and a grey inner face, so the letter reads as one folded strip. The icon sets it in flat white on a graphite tile, lit softly from below."],
+        rows: [[CV("3.webp")]],
+      },
+      {
+        label: "Today",
+        title: "The day, in one glance",
+        body: ["Eaten, goal and what's left in one ring, carbs, fat and protein in their own colours, and every meal as a share of your day. Swipe a food left to delete it, right to log it again."],
+        rows: [[CV("4.webp")]],
+      },
+      {
+        label: "Logging",
+        title: "Five ways in, all saved",
+        body: ["Snap a meal and Calvyr splits the plate into foods with grams. Type what you ate in any words, search the shops, scan a barcode or pick a saved food. Every read becomes a food in your own catalogue, so the same yogurt is never read twice."],
+        rows: [[CV("5.webp")]],
+      },
+      {
+        label: "Progress",
+        title: "Weeks you can read",
+        body: ["Week, month and three months, with calories split into carbs, fat and protein against the goal line. Days logged, distance from goal and days on target sit underneath."],
+        rows: [[CV("6.webp")]],
+      },
+      {
+        label: "Modes",
+        title: "Graphite at night, white by day",
+        body: ["Dark mode is graphite. Light mode is white cards on soft grey, with each meal tinted its own colour."],
+        rows: [[CV("7.webp")], [CV("8.webp")]],
+      },
+    ],
+    result: "Every product you buy, counted in one tap the second time.",
   },
   kept: {
     headline: "A calendar that keeps the count, so freelancers get paid on time",
