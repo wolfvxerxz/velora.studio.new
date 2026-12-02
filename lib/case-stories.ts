@@ -132,8 +132,8 @@ const STORIES: Record<string, Omit<CaseStory, "hero"> & { hero?: CaseStudyWorkIt
     chapters: [
       {
         label: "Brand",
-        title: "A drop that reads as a b",
-        body: ["A lowercase b folded into one rounded drop, with the counter punched through. The lime to aqua to blue gradient runs through it, the way a coin goes from nothing to live. In ink on the gradient, it holds a poster on its own."],
+        title: "A coin with a face",
+        body: ["The mark is the thing you make in Bloop: a lime coin that smiles back, its edge showing underneath so it looks like you could pick it up. On the app icon it sits on Bloop blue, and it stays readable from a poster down to the header inside the app."],
         rows: [[BL("brand-mark.webp")], [BL("brand-poster.webp")], [BL("brand-icon.webp"), BL("brand-colour.webp")]],
       },
       {
