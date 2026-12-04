@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- a field in four strokes, two rows, the sky above it -->
+  <path d="M3 22L17.07 14.96" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 15.5L30.07 22.54" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 22L14.93 29.04" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 28.5L1.93 21.46" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.33 24.17L20.33 17.67" stroke="#0F0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.67 25.83L24.67 19.33" stroke="#0F0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.5 8a3.5 3.5 0 1 1 -7 0a3.5 3.5 0 1 1 7 0" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

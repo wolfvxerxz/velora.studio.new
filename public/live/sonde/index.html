@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonde, weather alerts for each of your fields</title>
+<meta name="description" content="Frost, spray and rain alerts for each field, from satellite, nearby stations and the shape of the land. Free for one field.">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+<script>(() => { const t = localStorage.getItem('sonde-theme') || 'light'; document.documentElement.dataset.theme = t; })();</script>
+<link rel="stylesheet" href="site.css?v=35">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Sonde, home"><img src="mark.svg?v=2" alt="" width="16" height="16"><span>Sonde</span></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#field">Fields</a>
+    <a href="#station">Sources</a>
+    <a href="#nights">Alerts</a><a href="#price">Pricing</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Switch to dark mode"><span class="ic" data-i="moon"></span></button>
+  <a class="pill" href="#price"><span class="ic" data-i="half"></span>Start free</a>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <p class="hero__live in" style="--i:0"><span class="pulse"></span><span class="flash" data-k="sent"></span> alerts sent tonight</p>
+    <h1 class="hero__h">Sonde watches each of your fields from above, and texts you before the weather does damage.</h1>
+    <p class="hero__sub">Frost, spray windows and rain, worked out field by field from satellite, nearby stations and the shape of the land. Nothing to install.</p>
+    <div class="btns hero__btns in" style="--i:6"><a class="pill" href="#price"><span class="ic" data-i="half"></span>Add a field, free</a><a class="link" href="#nights">See a night of alerts <span aria-hidden="true">↓</span></a></div>
+    <div class="stack in" style="--i:8" id="stack" aria-live="polite"></div>
+  </section>
+
+  <figure class="stage wide" id="stage">
+    
+    <div class="win" id="app">
+      <div class="win__side">
+        <div class="side__team"><img src="mark.svg?v=2" alt="" width="16" height="16"><span>Vuk’s farm</span><span class="ic" data-i="updown"></span></div>
+        <div class="side__search"><span class="ic" data-i="search"></span>Search<kbd>⌘K</kbd></div>
+        <a class="side__i on"><span class="ic" data-i="home"></span>Tonight</a>
+        <div class="side__k">Fields</div>
+        <a class="side__i"><span class="ic" data-i="half"></span>East block</a>
+        <a class="side__i"><span class="ic" data-i="few"></span>Low rows</a>
+        <a class="side__i"><span class="ic" data-i="clear"></span>Hilltop</a>
+        <a class="side__i"><span class="ic" data-i="clear"></span>Orchard</a>
+        <div class="side__k">Sources</div>
+        <a class="side__i"><span class="ic" data-i="rain"></span>Radar<em>4 min</em></a>
+        <a class="side__i"><span class="ic" data-i="sun"></span>Satellite<em>38 min</em></a>
+        <a class="side__i"><span class="ic" data-i="temp"></span>Station<em>2.1 km</em></a>
+        <div class="side__me"><span class="av">V</span>Vuk</div>
+      </div>
+      <div class="win__main">
+        <div class="main__bar">
+          <span class="main__crumb">East block<span class="ic" data-i="updown"></span></span>
+          <span class="main__title">Tonight</span>
+          <span class="main__p"><span class="ic" data-i="falling"></span><b class="flash" data-k="hpa"></b> hPa</span>
+        </div>
+        <div class="main__body">
+          <div class="main__head">
+            <div><p class="main__say">Frost likely in rows 12 to 18 by 04:10.</p>
+            <p class="main__do">Start the fans at 02:30. The hilltop stays above zero.</p></div>
+            <span class="main__btn">Next 12 h<span class="ic" data-i="updown"></span></span>
+          </div>
+          <div class="card">
+            <div class="reads">
+              <div class="rd" style="--i:0"><b><span class="flash" data-k="air"></span> °C</b><span>Air now</span></div>
+              <div class="rd rd--frost" style="--i:1"><b>−0.8 °C</b><span>Lowest, 04:10</span></div>
+              <div class="rd" style="--i:2"><b><span class="cnt" data-to="2">0</span> h <span class="cnt" data-to="40">0</span> m</b><span>Leaves wet</span></div>
+              <div class="rd" style="--i:3"><b><span class="cnt" data-to="4">0</span> km/h</b><span>Wind, NW</span></div>
+            </div>
+            <svg class="chart" id="chart" viewBox="0 0 600 190" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- the question -->
+  <section class="col"><div class="row r"><span class="k">The question</span><p>A forecast averages the town, the river and the hill into one number. <span class="muted">But cold air settles in the low rows, wind finds the gap in the hedge, and dew stays longest where the sun comes last.</span></p></div></section>
+
+  <section class="sky" id="field">
+    
+    <div class="sky__in">
+      <p class="sky__t r">Your forecast covers nine square kilometres.<br><span>Your field keeps its own weather.</span></p>
+      <div class="win win--map r" style="--i:1">
+        <div class="main__bar">
+          <span class="main__crumb">East block<span class="ic" data-i="updown"></span></span>
+          <div class="layers" role="tablist" aria-label="Map layers">
+        <button class="on" data-l="cold" role="tab" aria-selected="true"><span class="ic" data-i="temp"></span>Cold air</button>
+        <button data-l="wind" role="tab" aria-selected="false"><span class="ic" data-i="barb"></span>Wind</button>
+        <button data-l="wet" role="tab" aria-selected="false"><span class="ic" data-i="leaf"></span>Wet leaves</button>
+        <button data-l="sun" role="tab" aria-selected="false"><span class="ic" data-i="sun"></span>First sun</button>
+      </div>
+          <span class="main__live" aria-hidden="true"></span>
+        </div>
+        <div class="map__wrap">
+        <svg id="map" viewBox="0 0 720 400" aria-hidden="true"></svg>
+        <div class="map__note" id="mapnote"><span class="ic" data-i="temp"></span><div><b id="mn-t">−0.8 °C in the low rows</b><span id="mn-s">1.6 °C on the hilltop, 40 m away</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the station -->
+  <section class="feats" id="station">
+    <div class="col feats__head">
+      <div class="row r"><span class="k">Sources</span><p>Six sources, no sensors. <span class="muted">What Sonde reads for every field you draw, and how often it reads it.</span></p></div>
+      <div class="row r" style="--i:1"><span class="k"></span><div class="arrows"><span class="count" id="count"><span>1</span> / 6</span>
+        <button id="prev" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="next" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div></div>
+    </div>
+    <div class="rail" id="rail">
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="wind" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Wind</b> from the nearest public stations, bent around your hills. <span>1/6</span></p>
+      </article>
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="rain" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Rain</b> from radar on a one kilometre grid, every five minutes. <span>2/6</span></p>
+      </article>
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="air" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Air</b> from satellite surface temperature, corrected to 1.5 m. <span>3/6</span></p>
+      </article>
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="leaf" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Leaf</b> wetness, worked out from dew point, wind and cloud. <span>4/6</span></p>
+      </article>
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="soil" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Soil</b> water from radar satellites that see through cloud. <span>5/6</span></p>
+      </article>
+      <article class="fc">
+        <div class="fc__ph"><svg class="dd" data-d="sure" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <p class="fc__cap"><b>Confidence</b> on every alert, so you know how sure it is. <span>6/6</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- messages -->
+  <section class="col" id="nights">
+    <div class="row r"><span class="k">Alerts</span><p>One sentence, at the right hour. <span class="muted">No dashboard to read at two in the morning. Sonde writes when something is about to happen, by text where the signal is weak, and stays quiet when nothing will.</span></p></div>
+  </section>
+  <section class="rest wide">
+    <div class="rest__grid r" style="--i:2">
+      <div class="list" id="msglist" role="tablist" aria-label="Messages">
+        <button class="on" role="tab" data-m="0"><span class="ic" data-i="frost"></span><span><b>Frost</b><em>Which rows freeze, and when</em></span><i class="prog"></i></button>
+        <button role="tab" data-m="1"><span class="ic" data-i="leaf"></span><span><b>Mildew</b><em>Hours of wet leaves, per block</em></span><i class="prog"></i></button>
+        <button role="tab" data-m="2"><span class="ic" data-i="barb"></span><span><b>Spray window</b><em>The hours the wind allows</em></span><i class="prog"></i></button>
+        <button role="tab" data-m="3"><span class="ic" data-i="rain"></span><span><b>Irrigation</b><em>What the rain already did</em></span><i class="prog"></i></button>
+        <button role="tab" data-m="4"><span class="ic" data-i="sun"></span><span><b>Heat</b><em>When to pick before noon</em></span><i class="prog"></i></button>
+        <button role="tab" data-m="5"><span class="ic" data-i="storm"></span><span><b>Storm</b><em>Cells within forty kilometres</em></span><i class="prog"></i></button>
+      </div>
+      <div class="show">
+        <div class="note" id="note">
+          <div class="note__top"><span class="note__app"><img src="mark.svg?v=2" alt="" width="12" height="12">Sonde</span><time id="n-time">02:10</time></div>
+          <p class="note__say" id="n-say">Frost likely in rows 12 to 18 by 04:10.</p>
+          <p class="note__do" id="n-do">Start the fans at 02:30. The hilltop stays above zero.</p>
+        </div>
+        <p class="show__cap" id="n-cap">Sent to Vuk at 02:10, two hours before it happened.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- proof -->
+  <section class="col">
+    <div class="row r"><span class="k">In the field</span><p>Three things growers noticed in the first spring. <a class="u" href="#accuracy" style="white-space:nowrap">How we measured</a></p></div>
+  </section>
+  <section class="tiles wide">
+      <figure class="tile r" style="--i:0">
+        <div class="tile__ph"><svg class="dd" data-d="frost" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <figcaption>Frost by the row. <span class="muted">Cold air settles in the low rows, 2.4 °C below the hilltop.</span></figcaption>
+      </figure>
+      <figure class="tile r" style="--i:1">
+        <div class="tile__ph"><svg class="dd" data-d="setup" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <figcaption>Two minutes to set up. <span class="muted">Draw the field on a map. The first forecast arrives within the hour.</span></figcaption>
+      </figure>
+      <figure class="tile r" style="--i:2">
+        <div class="tile__ph"><svg class="dd" data-d="text" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <figcaption>By text, where the signal is weak. <span class="muted">Every alert fits in one message, and arrives on any phone.</span></figcaption>
+      </figure>
+  </section>
+
+  <!-- accuracy -->
+  <section class="col acc" id="accuracy">
+    <div class="row r"><span class="k">Accuracy</span><p>How close it gets. <span class="muted">Average miss on the night’s lowest temperature, over 62 nights.</span></p></div>
+    <div class="row r" style="--i:1"><span class="k"></span><div class="bars-h" id="acc">
+      <div class="bh bh--us"><span class="bh__n"><img src="mark.svg?v=2" alt="" width="14" height="14">Sonde</span><span class="bh__t"><i style="--v:.115"></i></span><b>0.3 °C</b></div>
+      <div class="bh"><span class="bh__n">Regional model</span><span class="bh__t"><i style="--v:.73"></i></span><b>1.9 °C</b></div>
+      <div class="bh"><span class="bh__n">Town forecast</span><span class="bh__t"><i style="--v:1"></i></span><b>2.6 °C</b></div>
+    </div>
+    </div></div>
+    <div class="row r" style="--i:2"><span class="k">Method</span><p class="muted">Spring 2026, fourteen vineyards in Tokaj and Villány. Each forecast was made at 18:00 and checked against a calibrated thermometer 50 cm above the ground, in the lowest row.</p></div>
+  </section>
+
+  <!-- compare -->
+  <section class="col" id="compare">
+    <div class="row r"><span class="k">Compare</span><p>Next to what you use now. <span class="muted">In the station model’s own shorthand: a full circle for yes, half for partly, empty for no.</span></p></div>
+  </section>
+  <section class="cmp wide">
+    <div class="tbl r" style="--i:2" role="table">
+      <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader" class="us"><img src="mark.svg?v=2" alt="" width="14" height="14">Sonde</span><span role="columnheader">Weather app</span><span role="columnheader">Field station</span><span role="columnheader">Agronomist</span></div>
+      <div class="tr" role="row"><span role="rowheader">Reads your own field</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="y"></span><span data-v="h">Once a week</span></div>
+      <div class="tr" role="row"><span role="rowheader">Frost by the row</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="h">One spot</span><span data-v="n"></span></div>
+      <div class="tr" role="row"><span role="rowheader">Says what to do</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="n"></span><span data-v="y"></span></div>
+      <div class="tr" role="row"><span role="rowheader">Writes at night</span><span class="us" data-v="y"></span><span data-v="h">Alerts</span><span data-v="h">Alarms</span><span data-v="n"></span></div>
+      <div class="tr" role="row"><span role="rowheader">Nothing to install</span><span class="us" data-v="y"></span><span data-v="y"></span><span data-v="n"></span><span data-v="y"></span></div>
+      <div class="tr" role="row"><span role="rowheader">Set up</span><span class="us">Two minutes</span><span>None</span><span>An installer</span><span>A visit</span></div>
+      <div class="tr" role="row"><span role="rowheader">Cost, first year</span><span class="us">Free for one field</span><span>Free</span><span>€1,400 or more</span><span>€90 a visit</span></div>
+    </div>
+  </section>
+
+  <!-- price -->
+  <section class="col price" id="price">
+    <div class="row r"><span class="k">Pricing</span><p>Free for one field. €12 a month for the whole farm. <span class="muted">Up to forty fields, every alert by text, email or the app.</span></p></div>
+    <div class="row r" style="--i:1"><span class="k">Included</span><p class="muted">No hardware, no contract. Five years of history to download.</p></div>
+    <div class="row r" style="--i:2"><span class="k"></span><div class="btns"><button class="pill lb" id="reserve" type="button" aria-live="polite">
+        <span class="lb__c" data-s="idle"><span class="ic" data-i="half"></span>Start the farm plan</span>
+        <span class="lb__c" data-s="busy"><i class="spin"></i>Starting</span>
+        <span class="lb__c" data-s="done"><span class="ic" data-i="overcast"></span>Check your email</span>
+      </button><a class="link" href="mailto:hello@sonde.farm">Ask a grower <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+</main>
+
+<footer class="col foot">
+  <div class="row"><span class="k">Sonde</span><p class="muted">Made for fields, not towns. 2026</p></div>
+</footer>
+
+<script src="icons.js?v=5"></script>
+<script src="motion.js?v=2"></script>
+<script src="site.js?v=25"></script>
+<script src="doodle.js?v=7"></script>
+</body>
+</html>
