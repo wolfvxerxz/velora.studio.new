@@ -1,7 +1,7 @@
 /* type: one size, one weight, two inks. After Office Commun. */
 :root {
-  --bg: #FAFAF9;
-  --bgk: 250, 250, 249;
+  --bg: #FFFFFF;
+  --bgk: 255, 255, 255;
   --inkrgb: 29, 29, 22;
   --surface: #fff;
   --on-ink: #fff;
@@ -21,7 +21,7 @@
   --gE2E2DE: #E2E2DE;
   --gE2E2DF: #E2E2DF;
   --gE4E4E1: #E4E4E1;
-  --gE6E6E3: #E6E6E3;
+  --gE6E6E3: #FFFFFF;
   --gEBEBE8: #EBEBE8;
   --gEDEDEB: #EDEDEB;
   --gEEEEEC: #EEEEEC;
@@ -649,3 +649,10 @@ img { display: block; }
 .nb__ticks b { width: 0; display: flex; justify-content: center; }
 .nb__ticks b:first-child { justify-content: flex-start; } .nb__ticks b:last-child { justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { #map .zone ellipse { animation: none; } }
+
+/* Vuk's hand-lettered wordmark */
+.brand__wm { display: block; height: 19px; width: auto; }
+:root[data-theme="dark"] .brand__wm { filter: invert(1); }
+
+/* white page: product shown on paper, not on grey panels */
+:root:not([data-theme="dark"]) .stage, :root:not([data-theme="dark"]) .show, :root:not([data-theme="dark"]) .list { background: transparent; }

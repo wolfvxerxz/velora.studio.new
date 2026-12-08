@@ -1,0 +1,38 @@
+.sk { display: block; overflow: visible; }
+.sk--end { margin-top: auto; }
+.sk--bleed { position: absolute; left: 0; bottom: 0; }
+.sk path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.sk .f { stroke: var(--frost); }
+.sk .s { stroke: var(--sun); }
+.sk .w { stroke: var(--wet); }
+.sk text { font-family: Inter, sans-serif; font-size: 11px; fill: var(--ink); stroke: none; }
+.sk text.g { fill: var(--grey); }
+.sk text.tf { fill: var(--frost); font-weight: 500; }
+.sk text.halo { paint-order: stroke; stroke: var(--hb, #fff); stroke-width: 5px; stroke-linejoin: round; }
+.sk .fl { fill: var(--ink); stroke: none; }
+.sk .mkp { fill: var(--ink); stroke: none; animation: none !important; }
+.sk path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t, .5s) cubic-bezier(.45, 0, .2, 1) var(--d, 0s) both paused; }
+.sk text, .sk .fl { animation: fade .5s ease var(--d, 0s) both paused; }
+@keyframes draw { from { opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+.pt { display: block; overflow: visible; margin: auto; }
+.pt .msk path { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t, .5s) cubic-bezier(.45, 0, .2, 1) var(--d, 0s) both paused; }
+.pt .ink { animation: fade .4s ease var(--d, 0s) both paused; }
+.sk .ws { stroke: none; animation: wash .8s cubic-bezier(.23, 1, .32, 1) var(--d, 0s) both paused; }
+@keyframes wash { from { opacity: 0; } }
+.washed text.halo { stroke: #fff; stroke-width: 5px; font-weight: 600; }
+.washed text.halo.tf { fill: #fff; stroke: none; }
+.washed text.halo.g { fill: var(--ink); font-weight: 500; }
+.sk .spin { animation: spin 1.4s linear var(--sd, 1s) infinite paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+svg.on path, svg.on text, svg.on .fl, svg.on .ws, svg.on .spin, svg.on .msk path, svg.on .ink { animation-play-state: running; }
+@keyframes draw { from { opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes wash { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sk text { font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .sk *, .pt * { animation: none !important; stroke-dashoffset: 0 !important; } }
+/* the farm, drawn under the hero */
+.farmart { margin: 8px auto 0; display: grid; place-items: center; }
+.farmart .sk { width: min(1100px, 100%); height: auto; }
+.tile__ph .sk, .tile__ph .pt { width: 84%; height: auto; }

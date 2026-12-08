@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- a field in four strokes, two rows, the sky above it -->
-  <path d="M3 22L17.07 14.96" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 15.5L30.07 22.54" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M29 22L14.93 29.04" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 28.5L1.93 21.46" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M7.33 24.17L20.33 17.67" stroke="#0F0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M11.67 25.83L24.67 19.33" stroke="#0F0F0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M19.5 8a3.5 3.5 0 1 1 -7 0a3.5 3.5 0 1 1 7 0" stroke="#0F0F0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<g transform="translate(32 32) scale(.98) translate(-68.5 -47.3)" stroke="#1D1D16" stroke-linecap="round" fill="none">
+<circle cx="69" cy="33.5" r="12.6" stroke-width="6.2"/>
+<path d="M69 46.4V55.5" stroke-width="5"/>
+<path d="M61 60.6L83 65.6" stroke-width="2.8"/>
+<path d="M56.5 65.4L84 71.6" stroke-width="2.8"/>
+<path d="M53 70.4L81 76.6" stroke-width="2.8"/>
+</g>
 </svg>

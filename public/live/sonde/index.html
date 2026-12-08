@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
-<script>(() => { const t = localStorage.getItem('sonde-theme') || 'light'; document.documentElement.dataset.theme = t; })();</script>
-<link rel="stylesheet" href="/live/sonde/site.css?v=35">
+<script>(() => { const t = localStorage.getItem('sonde-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; })();</script>
+<link rel="stylesheet" href="/live/sonde/site.css?v=37">
+<link rel="stylesheet" href="/live/sonde/sketch.css?v=1">
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Sonde, home"><img src="/live/sonde/mark.svg?v=2" alt="" width="16" height="16"><span>Sonde</span></a>
+  <a class="brand" href="#top" aria-label="Sonde, home"><img class="brand__wm" src="/live/sonde/logo/sonde-wordmark.svg?v=5" alt="" height="19"></a>
   <nav class="nav__links" aria-label="Sections">
     <a href="#field">Fields</a>
     <a href="#station">Sources</a>
@@ -36,11 +37,13 @@
     <div class="stack in" style="--i:8" id="stack" aria-live="polite"></div>
   </section>
 
+  <figure class="farmart wide" aria-hidden="true"><svg class="sk" data-s="farm" width="1100" height="640" data-pad="8" data-speed=".5"></svg></figure>
+
   <figure class="stage wide" id="stage">
     
     <div class="win" id="app">
       <div class="win__side">
-        <div class="side__team"><img src="/live/sonde/mark.svg?v=2" alt="" width="16" height="16"><span>Vuk’s farm</span><span class="ic" data-i="updown"></span></div>
+        <div class="side__team"><img src="/live/sonde/mark.svg?v=5" alt="" width="16" height="16"><span>Vuk’s farm</span><span class="ic" data-i="updown"></span></div>
         <div class="side__search"><span class="ic" data-i="search"></span>Search<kbd>⌘K</kbd></div>
         <a class="side__i on"><span class="ic" data-i="home"></span>Tonight</a>
         <div class="side__k">Fields</div>
@@ -159,7 +162,7 @@
       </div>
       <div class="show">
         <div class="note" id="note">
-          <div class="note__top"><span class="note__app"><img src="/live/sonde/mark.svg?v=2" alt="" width="12" height="12">Sonde</span><time id="n-time">02:10</time></div>
+          <div class="note__top"><span class="note__app"><img src="/live/sonde/mark.svg?v=5" alt="" width="12" height="12">Sonde</span><time id="n-time">02:10</time></div>
           <p class="note__say" id="n-say">Frost likely in rows 12 to 18 by 04:10.</p>
           <p class="note__do" id="n-do">Start the fans at 02:30. The hilltop stays above zero.</p>
         </div>
@@ -174,15 +177,15 @@
   </section>
   <section class="tiles wide">
       <figure class="tile r" style="--i:0">
-        <div class="tile__ph"><svg class="dd" data-d="frost" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <div class="tile__ph"><svg class="pt" data-p="night" width="300" height="300" aria-hidden="true"></svg></div>
         <figcaption>Frost by the row. <span class="muted">Cold air settles in the low rows, 2.4 °C below the hilltop.</span></figcaption>
       </figure>
       <figure class="tile r" style="--i:1">
-        <div class="tile__ph"><svg class="dd" data-d="setup" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <div class="tile__ph"><svg class="sk" data-s="tile" width="300" height="300" aria-hidden="true"></svg></div>
         <figcaption>Two minutes to set up. <span class="muted">Draw the field on a map. The first forecast arrives within the hour.</span></figcaption>
       </figure>
       <figure class="tile r" style="--i:2">
-        <div class="tile__ph"><svg class="dd" data-d="text" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+        <div class="tile__ph"><svg class="pt" data-p="fan" width="340" height="250" aria-hidden="true"></svg></div>
         <figcaption>By text, where the signal is weak. <span class="muted">Every alert fits in one message, and arrives on any phone.</span></figcaption>
       </figure>
   </section>
@@ -191,7 +194,7 @@
   <section class="col acc" id="accuracy">
     <div class="row r"><span class="k">Accuracy</span><p>How close it gets. <span class="muted">Average miss on the night’s lowest temperature, over 62 nights.</span></p></div>
     <div class="row r" style="--i:1"><span class="k"></span><div class="bars-h" id="acc">
-      <div class="bh bh--us"><span class="bh__n"><img src="/live/sonde/mark.svg?v=2" alt="" width="14" height="14">Sonde</span><span class="bh__t"><i style="--v:.115"></i></span><b>0.3 °C</b></div>
+      <div class="bh bh--us"><span class="bh__n"><img src="/live/sonde/mark.svg?v=5" alt="" width="14" height="14">Sonde</span><span class="bh__t"><i style="--v:.115"></i></span><b>0.3 °C</b></div>
       <div class="bh"><span class="bh__n">Regional model</span><span class="bh__t"><i style="--v:.73"></i></span><b>1.9 °C</b></div>
       <div class="bh"><span class="bh__n">Town forecast</span><span class="bh__t"><i style="--v:1"></i></span><b>2.6 °C</b></div>
     </div>
@@ -205,7 +208,7 @@
   </section>
   <section class="cmp wide">
     <div class="tbl r" style="--i:2" role="table">
-      <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader" class="us"><img src="/live/sonde/mark.svg?v=2" alt="" width="14" height="14">Sonde</span><span role="columnheader">Weather app</span><span role="columnheader">Field station</span><span role="columnheader">Agronomist</span></div>
+      <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader" class="us"><img src="/live/sonde/mark.svg?v=5" alt="" width="14" height="14">Sonde</span><span role="columnheader">Weather app</span><span role="columnheader">Field station</span><span role="columnheader">Agronomist</span></div>
       <div class="tr" role="row"><span role="rowheader">Reads your own field</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="y"></span><span data-v="h">Once a week</span></div>
       <div class="tr" role="row"><span role="rowheader">Frost by the row</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="h">One spot</span><span data-v="n"></span></div>
       <div class="tr" role="row"><span role="rowheader">Says what to do</span><span class="us" data-v="y"></span><span data-v="n"></span><span data-v="n"></span><span data-v="y"></span></div>
@@ -236,5 +239,6 @@
 <script src="/live/sonde/motion.js?v=2"></script>
 <script src="/live/sonde/site.js?v=25"></script>
 <script src="/live/sonde/doodle.js?v=7"></script>
+<script src="/live/sonde/sketch.js?v=1"></script>
 </body>
 </html>
