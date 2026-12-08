@@ -656,3 +656,26 @@ img { display: block; }
 
 /* white page: product shown on paper, not on grey panels */
 :root:not([data-theme="dark"]) .stage, :root:not([data-theme="dark"]) .show, :root:not([data-theme="dark"]) .list { background: transparent; }
+
+/* ---------- how it works: the farm pins and the story unfolds over it ---------- */
+.how { position: relative; height: calc(100vh + 4 * 80vh); }
+.how__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 72px 20px 24px; }
+.how__art { position: relative; width: min(980px, 100%, calc((100vh - 250px) * 1.96)); }
+.how__art > .sk { width: 100%; height: auto; }
+.how__o { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.how__o.vis { opacity: 1; }
+.how__cap { position: relative; width: min(520px, 100%); height: 76px; text-align: center; }
+.how__c { position: absolute; inset: 0; opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .35s ease, transform .5s var(--ease), filter .35s ease; text-wrap: balance; }
+.how__c.is-on { opacity: 1; transform: none; filter: none; }
+.how__c p { text-wrap: pretty; }
+.how__msg { position: absolute; left: 0; top: 4%; width: min(330px, 42%); padding: 12px 16px 13px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px rgba(var(--inkrgb), .06), 0 10px 30px rgba(0, 0, 0, .06); text-align: left; opacity: 0; transform: translateY(-14px) scale(.98); filter: blur(6px); transition: opacity .4s ease, transform .6s var(--ease), filter .4s ease; pointer-events: none; }
+.how__msg.is-on { opacity: 1; transform: none; filter: none; }
+.how__msg .ic[data-i="frost"] { color: var(--frost); }
+.how__msg .ic[data-i="check"], .how__msg .ic[data-i="leaf"] { color: var(--wet); }
+@media (max-width: 760px) {
+  .how { height: calc(100vh + 4 * 70vh); }
+  .how__art { width: 100%; }
+  .how__cap { height: 120px; }
+  .how__msg { left: 50%; top: auto; bottom: calc(100% + 12px); width: min(330px, 100%); margin-left: max(-165px, -50%); }
+}
+@media (prefers-reduced-motion: reduce) { .how__c, .how__msg, .how__o { transition: none; } }

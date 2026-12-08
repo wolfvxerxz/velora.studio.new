@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
 <script>(() => { const t = localStorage.getItem('sonde-theme') || 'light'; document.documentElement.dataset.theme = t; })();</script>
-<link rel="stylesheet" href="/live/sonde/site.css?v=37">
-<link rel="stylesheet" href="/live/sonde/sketch.css?v=1">
+<link rel="stylesheet" href="/live/sonde/site.css?v=39">
+<link rel="stylesheet" href="/live/sonde/sketch.css?v=3">
 </head>
 <body>
 
@@ -37,7 +37,6 @@
     <div class="stack in" style="--i:8" id="stack" aria-live="polite"></div>
   </section>
 
-  <figure class="farmart wide" aria-hidden="true"><svg class="sk" data-s="farm" width="1100" height="640" data-pad="8" data-speed=".5"></svg></figure>
 
   <figure class="stage wide" id="stage">
     
@@ -85,6 +84,26 @@
 
   <!-- the question -->
   <section class="col"><div class="row r"><span class="k">The question</span><p>A forecast averages the town, the river and the hill into one number. <span class="muted">But cold air settles in the low rows, wind finds the gap in the hedge, and dew stays longest where the sun comes last.</span></p></div></section>
+
+  <section class="how" id="how" aria-label="How Sonde works">
+    <div class="how__pin">
+      <div class="how__art">
+        <svg class="sk" data-s="story" width="1100" height="560" data-pad="40" data-speed=".6" aria-hidden="true"></svg>
+        <svg class="sk how__o" data-s="st1" data-fit="story" data-step="0" width="1100" height="560" data-pad="40" data-speed=".6"></svg>
+        <svg class="sk how__o" data-s="st2" data-fit="story" data-step="1" width="1100" height="560" data-pad="40" data-speed=".6"></svg>
+        <svg class="sk how__o" data-s="st3" data-fit="story" data-step="2" width="1100" height="560" data-pad="40" data-speed=".6"></svg>
+        <svg class="sk how__o" data-s="st4" data-fit="story" data-step="3" width="1100" height="560" data-pad="40" data-speed=".6"></svg>
+        <div class="how__msg" data-steps="2"><div class="al__top"><span class="ic" data-i="frost"></span><span>Low rows</span><time>02:10</time></div><p>Frost likely in the low rows by 04:10.</p><p class="muted">Start the fans at 02:30.</p></div>
+        <div class="how__msg" data-steps="3"><div class="al__top"><span class="ic" data-i="leaf"></span><span>Low rows</span><time>07:00</time></div><p>The low rows held at 0.4 °C all night.</p><p class="muted">You can switch the fans off.</p></div>
+      </div>
+      <div class="how__cap" aria-live="polite">
+        <div class="how__c"><p>Add your fields.</p><p class="muted">Draw each block once on the map. That is the whole setup.</p></div>
+        <div class="how__c"><p>Each one gets its own forecast.</p><p class="muted">The low rows sit in a hollow, so they run colder than the rest.</p></div>
+        <div class="how__c"><p>Sonde texts you before the frost.</p><p class="muted">One plain message, with the time and what to do.</p></div>
+        <div class="how__c"><p>Then it checks that it worked.</p><p class="muted">The fans came on at 02:30 and the low rows stayed above zero.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sky" id="field">
     
@@ -239,6 +258,6 @@
 <script src="/live/sonde/motion.js?v=2"></script>
 <script src="/live/sonde/site.js?v=25"></script>
 <script src="/live/sonde/doodle.js?v=7"></script>
-<script src="/live/sonde/sketch.js?v=1"></script>
+<script src="/live/sonde/sketch.js?v=3"></script>
 </body>
 </html>

@@ -36,3 +36,6 @@ svg.on path, svg.on text, svg.on .fl, svg.on .ws, svg.on .spin, svg.on .msk path
 .farmart { margin: 8px auto 0; display: grid; place-items: center; }
 .farmart .sk { width: min(1100px, 100%); height: auto; }
 .tile__ph .sk, .tile__ph .pt { width: 84%; height: auto; }
+.sk path.g { stroke: #B9B9B2; }
+.sk text.big { font-size: 15px; font-weight: 600; }
+.sk text.w { fill: #2E9A4E; font-weight: 600; }

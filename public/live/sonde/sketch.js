@@ -190,6 +190,25 @@ function sunrise(c, r) {
 }
 function snow(c, r, o = {}) { for (let k = 0; k < 3; k++) { const t = k * Math.PI / 3 + .25; seg([c[0] - Math.cos(t) * r, c[1] - Math.sin(t) * r], [c[0] + Math.cos(t) * r, c[1] + Math.sin(t) * r], { ov: .4, p2: 0, ...o }); } }
 
+
+/* ---------- the scroll story over the farm: one overlay per step ---------- */
+const STF = [[0, 0, 'Hilltop', '2.5 °C', '', '#A9C77A'], [12, 0, 'Orchard', '1.4 °C', '', '#7DB46A'], [0, 12, 'East block', '0.9 °C', '', '#E3B54E'], [12, 12, 'Low rows', '−0.8 °C', 'tf', '#5E9F58']];
+const HOWF = [[0, 0, 10, 8, 'North rows', '2.1 °C'], [12, 0, 10, 8, 'East block', '0.9 °C'], [24, 0, 8, 19, 'Long field', '1.6 °C'], [0, 10, 10, 9, 'Orchard', '1.2 °C'], [12, 10, 10, 9, 'Old vines', '0.4 °C'], [0, 21, 22, 7, '', '']];
+// a dashed pencil line in screen space
+function dline(p, q2, o = {}) { const L = Math.hypot(q2[0] - p[0], q2[1] - p[1]), st = (o.gap ?? 13) / L; for (let t = 0; t < 1 - st * .4; t += st) seg(lerp(p, q2, t), lerp(p, q2, Math.min(1, t + st * .5)), { ov: 0, p2: 0, w: S.w * .9, ...o }); }
+function dash(x, y, w, d, o = {}) { const c = [P(x, y), P(x + w, y), P(x + w, y + d), P(x, y + d)]; c.forEach((v, i) => dline(v, c[(i + 1) % 4], o)); }
+// a curve that ends in an arrowhead
+function arrow(pts, o = {}) {
+  crv(pts, { j: .2, ...o }); const a = pts[pts.length - 2], b = pts[pts.length - 1], an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  [.45, -.45].forEach(k => seg(b, [b[0] - Math.cos(an + k) * 8, b[1] - Math.sin(an + k) * 8], { ov: .3, p2: 0, c: o.c, w: o.w }));
+}
+function satellite(c) {
+  const u = S.s * .55, d = [[c[0] - u, c[1]], [c[0], c[1] - u * .6], [c[0] + u, c[1]], [c[0], c[1] + u * .6]];
+  d.forEach((v, i) => seg(v, d[(i + 1) % 4], { ov: .5, p2: 0 }));
+  [-1, 1].forEach(k => { const x0 = c[0] + k * u * 1.25, x1 = c[0] + k * u * 3.6, r = [[x0, c[1] - u * .45 - k * u * .2], [x1, c[1] - u * .45 - k * u * .9], [x1, c[1] + u * .45 - k * u * .9], [x0, c[1] + u * .45 - k * u * .2]];
+    r.forEach((v, i) => seg(v, r[(i + 1) % 4], { ov: .6, p2: 0 })); hatch(r, 3, 1.2, { w: S.w * .5 }); seg([c[0] + k * u, c[1] - k * u * .1], [x0, c[1] - k * u * .2], { ov: .2, p2: 0 }); });
+}
+
 /* ---------- scenes ---------- */
 const SCENES = {
   // simple: one field and the sonde above it
@@ -241,6 +260,16 @@ const SCENES = {
     balloon(16, -3, 15, 1.1);
     txt(P(9, 24.5), 'Low rows, −0.8 °C', 'halo tf', 'middle', 0, 4);
   },
+
+  // the story: four fields, told in four steps
+  story() { STF.forEach(([x, y, , , , col], i) => plot(x, y, 9, 9, { rows: [5, 4, 6, 7][i], dir: i % 2 ? 'y' : 'x', wash: col })); },
+  st1() { STF.forEach(([x, y, n]) => txt(P(x + 4.5, y + 4.5), n, 'halo big', 'middle', 0, 5)); },
+  st2() {
+    wash(oval(16.5, 16.5, 3.6, 1, 1), C.frost, 2);
+    STF.forEach(([x, y, , t, c]) => txt(P(x + 4.5, y + 4.5), t, `halo big ${c}`, 'middle', 0, 5));
+  },
+  st3() { wash(oval(16.5, 16.5, 3.6, 1, 1), C.frost, 2); ring(16.5, 16.5, 6.2, 0, { c: 'f', w: S.w * 1.4 }); },
+  st4() { fan(18.6, 15.2, 6, { r: 1.8 }); txt(P(14.2, 19.2), 'Held at 0.4 °C', 'halo big w', 'middle', 0, 5); },
   // the farm from straight above, for the product map
   plan: { flat: 1, draw(W, H) {
     const F = [[0, 0, 190, 120, 2], [200, 0, 210, 120, 0], [420, 0, 180, 140, 3], [0, 130, 160, 170, -1], [170, 130, 240, 170, 1], [420, 150, 180, 150, 2]];
@@ -291,7 +320,7 @@ function draw(svg) {
   if (sc.flat) { seed = sd; OUT = []; CLIP = 0; sc.draw(W, H); }
   else {
     // measure, then fit the drawing into its box
-    Object.assign(S, { s: 1, ox: 0, oy: 0, fit: true, box: [1e9, 1e9, -1e9, -1e9] }); seed = sd; OUT = []; sc();
+    Object.assign(S, { s: 1, ox: 0, oy: 0, fit: true, box: [1e9, 1e9, -1e9, -1e9] }); seed = sd; OUT = []; (SCENES[svg.dataset.fit] || sc)();
     const b = S.box, pad = small ? 2 : +(svg.dataset.pad || 10), k = Math.min((W - pad * 2) / (b[2] - b[0]), (H - pad * 2) / (b[3] - b[1]));
     Object.assign(S, { fit: false, s: k, ox: (W - (b[2] - b[0]) * k) / 2 - b[0] * k, oy: (H - (b[3] - b[1]) * k) / 2 - b[1] * k });
     seed = sd; OUT = []; CLIP = 0; sc();
@@ -465,6 +494,23 @@ $$('.pt').forEach(paint);
 
 /* pages without frames: each drawing plays when it scrolls into view */
 { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .35 });
-  $$('svg.sk, svg.pt').filter(s => !s.closest('.fr')).forEach(s => io.observe(s)); }
+  $$('svg.sk, svg.pt').filter(s => !s.closest('.fr') && !s.classList.contains('how__o')).forEach(s => io.observe(s)); }
+
+/* the farm pins while you scroll, and the story unfolds over it */
+{ const how = $('#how');
+  if (how) {
+    const O = $$('.how__o', how), caps = $$('.how__c', how), msgs = $$('.how__msg', how), N = caps.length;
+    let cur = -2;
+    const set = k => {
+      if (k === cur) return; cur = k;
+      O.forEach(s => { const on = +s.dataset.step === k; if (on) { draw(s); s.classList.remove('on'); s.getBoundingClientRect(); s.classList.add('on'); } s.classList.toggle('vis', on); });
+      caps.forEach((c, i) => c.classList.toggle('is-on', i === k));
+      msgs.forEach(m => m.classList.toggle('is-on', (m.dataset.steps || '').split(',').includes(String(k))));
+      how.style.setProperty('--k', k);
+    };
+    const tick = () => { const r = how.getBoundingClientRect(), p = -r.top / (r.height - innerHeight); set(p < .01 ? -1 : Math.min(N - 1, Math.floor(p * N))); };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+  }
+}
 
 })();
