@@ -1,5 +1,5 @@
 import { caseStudies } from "@/lib/case-studies"
-import { SERVICES, INDUSTRIES, COMPARE, GLOSSARY, STUDIO } from "@/lib/seo"
+import { STUDIO } from "@/lib/seo"
 
 export const dynamic = "force-static"
 
@@ -17,19 +17,8 @@ export function GET() {
     ...STUDIO.plans.map((p) => `- ${p.name}: ${p.price}. ${p.detail}`),
     `- Book a 15-minute call: ${STUDIO.book}`,
     "",
-    "## Services",
-    ...SERVICES.map((p) => `- [${p.name}](${STUDIO.url}/services/${p.slug}): ${p.answer}`),
-    "",
-    "## Industries",
-    ...INDUSTRIES.map((p) => `- [${p.name}](${STUDIO.url}/industries/${p.slug}): ${p.answer}`),
-    "",
     "## Case studies",
-    ...cases.map((c) => `- [${c.title}](${STUDIO.url}/work/${c.slug}): ${c.description}`),
-    "",
-    "## Guides",
-    ...COMPARE.map((p) => `- [${p.h1}](${STUDIO.url}/compare/${p.slug}): ${p.answer}`),
-    `- [Pricing](${STUDIO.url}/pricing)`,
-    `- [Glossary](${STUDIO.url}/glossary): ${GLOSSARY.length} plain definitions of design and web terms.`,
+    ...cases.map((c) => `- ${c.title}: ${c.description}`),
     "",
     "## Contact",
     `- Website: ${STUDIO.url}`,

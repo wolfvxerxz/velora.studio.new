@@ -25,12 +25,11 @@ const nextConfig: NextConfig = {
           source: "/:path*", has: [{ type: "host" as const, value: host }], destination: "https://velora.studio/:path*", permanent: true,
         })),
         // pages that were removed, so Google stops reporting them as 404
-        { source: "/blog", destination: "/", permanent: true },
-        { source: "/blog/:slug*", destination: "/", permanent: true },
-        { source: "/work", destination: "/", permanent: true },
-        { source: "/industries", destination: "/services", permanent: true },
-        { source: "/compare", destination: "/services", permanent: true },
-        { source: "/work/:slug(armature|bentolabs|cactus|insforge)", destination: "/", permanent: true },
+        // old pages retired in Dec 2026: the homepage is the whole site now
+        ...["/blog", "/work", "/services", "/industries", "/compare", "/pricing", "/glossary", "/15-min"].flatMap((p) => [
+          { source: p, destination: "/", permanent: true },
+          { source: `${p}/:slug*`, destination: "/", permanent: true },
+        ]),
       ]
     },
     // client-site previews are copies of other sites; keep them out of the index
