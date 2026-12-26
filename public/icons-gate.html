@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velora Icons</title>
+<meta name="description" content="Every icon drawn five ways. Unlock with your giveaway password.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+:root { --bg: #0F0F0F; --ink: #EDEDED; --mute: #9E9E9E; --pill: #1C1C1C; --ring: rgba(255,255,255,.07); --lift: 0 .5px 1.6px -2px rgba(0,0,0,.6), 0 4px 14px -5px rgba(0,0,0,.6); color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root { --bg: #F9F9F8; --ink: #21201C; --mute: #82827C; --pill: #FFF; --ring: rgba(33,32,28,.08); --lift: 0 1px 2px rgba(33,32,28,.10); color-scheme: light; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); }
+body { display: grid; place-items: center; padding: 24px; font: 400 15px/24px InterVariable, Inter, system-ui, sans-serif; letter-spacing: .075px; font-feature-settings: 'cv11', 'ss01'; color: var(--ink); -webkit-font-smoothing: antialiased; }
+main { display: grid; justify-items: center; gap: 12px; width: min(400px, 100%); text-align: center; }
+.logo { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 28px; color: var(--ink); }
+.logo svg { width: 32px; height: 32px; }
+h1 { font-size: 15px; font-weight: 500; }
+p { color: var(--mute); text-wrap: balance; }
+form { display: flex; gap: 8px; width: 100%; margin-top: 20px; }
+input { flex: 1; min-width: 0; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--pill); color: inherit; font: inherit; letter-spacing: inherit; box-shadow: 0 0 0 1px var(--ring), var(--lift); outline: 0; transition: box-shadow .15s; }
+input:focus { box-shadow: 0 0 0 1px var(--mute), var(--lift); }
+input::placeholder { color: var(--mute); }
+button { height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 500; cursor: pointer; transition: transform .15s cubic-bezier(.23,1,.32,1), opacity .15s; }
+button:active { transform: scale(.97); }
+.err { min-height: 24px; font-size: 14px; color: #FF6369; }
+.shake { animation: shake .4s cubic-bezier(.23,1,.32,1); }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+@media (max-width: 900px) { input { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="https://velora.studio" aria-label="Velora Studio"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none"><g clip-path="url(#vlc)"><path d="M32.577 24.3031L48.4131 8.6792H64.0232V24.3031L32.577 56.9096V24.3031Z" fill="currentColor"/><path d="M0 8.46448C0 8.24552 0 8.13604 0.0679605 8.06802C0.135921 8 0.245302 8 0.464064 8H15.8246C16.0434 8 16.1527 8 16.2207 8.06802C16.2886 8.13604 16.2886 8.24552 16.2886 8.46448V39.4851C16.2886 39.9623 16.2886 40.2009 16.1454 40.2603C16.0022 40.3197 15.8336 40.151 15.4964 39.8135L0.135922 24.4393C0.0688571 24.3721 0.0353249 24.3386 0.0176624 24.2959C0 24.2532 0 24.2057 0 24.1108V8.46448Z" fill="currentColor"/><path d="M16.2882 41.0709C16.2882 40.852 16.2882 40.7425 16.3562 40.6745C16.4241 40.6064 16.5335 40.6064 16.7523 40.6064H32.5768V56.9097H16.7523C16.5335 56.9097 16.4241 56.9097 16.3562 56.8417C16.2882 56.7737 16.2882 56.6642 16.2882 56.4453V41.0709Z" fill="currentColor"/></g><defs><clipPath id="vlc"><rect width="64" height="49" fill="white" transform="translate(0 8)"/></clipPath></defs></svg></a>
+  <h1>Velora Icons</h1>
+  <p>Every icon, drawn five ways. Enter the password from the giveaway to open the set.</p>
+  <form method="post" action="/api/icons-unlock" id="f">
+    <input name="password" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Password" autofocus>
+    <button type="submit">Unlock</button>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+</main>
+<script>
+  if (new URLSearchParams(location.search).has('wrong')) {
+    document.getElementById('err').textContent = 'That password didn’t work. Check it and try again.'
+    document.getElementById('f').classList.add('shake')
+    history.replaceState(null, '', '/icons')
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/icons/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velora Icons</title>
+<meta name="description" content="Velora Icons: search the set, switch the style, pick a colour and size.">
+<link rel="icon" href="/favicon.ico" type="image/svg+xml">
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="style.css?v=102">
+<script>(() => { const t = localStorage.getItem('velora-icons-theme') || 'dark'; document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark' })()</script>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <a class="logo" href="https://velora.studio" aria-label="Velora Studio"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none"><g clip-path="url(#vlc)"><path d="M32.577 24.3031L48.4131 8.6792H64.0232V24.3031L32.577 56.9096V24.3031Z" fill="currentColor"/><path d="M0 8.46448C0 8.24552 0 8.13604 0.0679605 8.06802C0.135921 8 0.245302 8 0.464064 8H15.8246C16.0434 8 16.1527 8 16.2207 8.06802C16.2886 8.13604 16.2886 8.24552 16.2886 8.46448V39.4851C16.2886 39.9623 16.2886 40.2009 16.1454 40.2603C16.0022 40.3197 15.8336 40.151 15.4964 39.8135L0.135922 24.4393C0.0688571 24.3721 0.0353249 24.3386 0.0176624 24.2959C0 24.2532 0 24.2057 0 24.1108V8.46448Z" fill="currentColor"/><path d="M16.2882 41.0709C16.2882 40.852 16.2882 40.7425 16.3562 40.6745C16.4241 40.6064 16.5335 40.6064 16.7523 40.6064H32.5768V56.9097H16.7523C16.5335 56.9097 16.4241 56.9097 16.3562 56.8417C16.2882 56.7737 16.2882 56.6642 16.2882 56.4453V41.0709Z" fill="currentColor"/></g><defs><clipPath id="vlc"><rect width="64" height="49" fill="white" transform="translate(0 8)"/></clipPath></defs></svg></a>
+    <h1>Velora Icons</h1>
+    <p>Every icon drawn five ways. Search, pick a style, set the colour and size, then copy.</p>
+  </header>
+
+  <div class="tools" id="tools">
+    <label class="search"><i class="i" data-i="search-01"></i><input id="q" type="search" placeholder="Search icons, like folder, wallet or sun" autocomplete="off" spellcheck="false"><kbd>/</kbd><button class="clr" id="clr" type="button" aria-label="Clear search" hidden><i class="i" data-i="cancel-circle"></i></button></label>
+    <div class="row">
+      <nav class="sty" id="sty" role="radiogroup" aria-label="Style"></nav>
+      <div class="row__r">
+        <div class="ink"><div class="sw" id="ink" role="radiogroup" aria-label="Colour"></div>
+          <label class="hex"><span class="hex__dot" id="hexdot"><input type="color" id="pick" aria-label="Pick any colour"></span><input id="hex" value="#EDEDED" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex colour"></label></div>
+        <label class="size"><input type="range" id="size" min="16" max="64" step="4" value="24" aria-label="Icon size"><output id="sizev">24 px</output></label>
+        <button class="pill pill--i" id="theme" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><p id="emptyt"></p><div class="sugg" id="sugg"></div></div>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dw">
+    <div class="dhead"><h3 id="dname"></h3><button class="pill pill--i" id="dx" type="button" aria-label="Close"><i class="i" data-i="cancel-circle"></i></button></div>
+    <div class="card big"><div class="card__in" id="dbig"></div></div>
+    <div class="drawer__sizes" id="dsizes"></div>
+    <div class="drawer__cmp" id="dcmp"></div>
+    <button class="pill pill--w" id="dcopy" type="button"><i class="i" data-i="copy-01" data-st="zero"></i>Copy SVG</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js?v=5"></script>
+<script src="app.js?v=100"></script>
+</body>
+</html>

@@ -39,7 +39,8 @@ const nextConfig: NextConfig = {
     async rewrites() {
       return {
         // the homepage is a single static page (public/home.html, built from ~/velora-steel/build.py)
-        beforeFiles: [{ source: "/", destination: "/home.html" }],
+        // Velora Icons, the icon tester (public/icons, synced from ~/zero-icons/sync-velora.sh)
+        beforeFiles: [{ source: "/", destination: "/home.html" }, { source: "/icons", destination: "/icons/index.html" }],
         afterFiles: [
           { source: "/live/:site", destination: "/live/:site/index.html" },
           { source: "/live/:site/:page", destination: "/live/:site/:page/index.html" },
